@@ -7,7 +7,7 @@ namespace InnoShop.User.Service.DataAccessLayer;
 public class ApplicationDbContext : DbContext
 {
 
-    public DbSet<UserEntity> Users = null!;
+    public DbSet<UserEntity> Users { get; set; } = null!;
 
     public ApplicationDbContext(DbContextOptions options) : base(options)
     {

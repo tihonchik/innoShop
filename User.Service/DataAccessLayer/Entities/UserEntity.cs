@@ -2,16 +2,16 @@ namespace User.Service.DataAccessLayer.Entities;
 
 public class UserEntity
 {
-    public int Id;
+    public int Id { get; set; }
 
-    public string FirstName = null!;
+    public string FirstName { get; set; } = null!;
 
-    public string LastName = null!;
+    public string LastName { get; set; } = null!;
 
-    public string Email = null!;
+    public string Email { get; set; } = null!;
 
-    public string Role = null!;
+    public string Role { get; set; } = null!;
 
-    public DateTime DateOfBirthday;
+    public DateTime DateOfBirthday { get; set; }
 
 }
