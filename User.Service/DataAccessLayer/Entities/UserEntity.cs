@@ -1,4 +1,4 @@
-namespace InnoShop.User.Service.DataAccessLayer.Entities;
+namespace User.Service.DataAccessLayer.Entities;
 
 public class UserEntity
 {

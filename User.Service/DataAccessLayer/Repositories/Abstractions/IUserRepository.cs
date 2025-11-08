@@ -1,16 +1,16 @@
-using InnoShop.User.Service.DataAccessLayer.Entities;
+using User.Service.DataAccessLayer.Entities;
 
-namespace InnoShop.User.Service.DataAccessLayer.Repositories;
+namespace User.Service.DataAccessLayer.Repositories;
 
 public interface IUserRepository
 {
-    public Task<IEnumerable<UserEntity>> GetAllUsers();
+    public Task<IEnumerable<UserEntity>> GetAllUsersAsync();
 
-    public Task<UserEntity?> GetUserById(int id);
+    public Task<UserEntity?> GetUserByIdAsync(int id);
 
-    public Task<UserEntity> AddUser(UserEntity user);
+    public Task<UserEntity> AddUserAsync(UserEntity user);
 
-    public Task UpdateUser(UserEntity userExisting, UserEntity userUpdated);
+    public Task UpdateUserAsync(UserEntity userExisting, UserEntity userUpdated);
 
-    public Task DeleteUser(UserEntity user);
+    public Task DeleteUserAsync(UserEntity user);
 }

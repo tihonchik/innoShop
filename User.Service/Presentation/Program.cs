@@ -1,10 +1,13 @@
 using InnoShop.User.Service.DataAccessLayer;
+using User.Service.BusinessLogicLayer;
+using User.Service.DataAccessLayer;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "";
 builder.Services.AddDataAccessLayer(connectionString);
+builder.Services.AddBusinessLogicLayer();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi

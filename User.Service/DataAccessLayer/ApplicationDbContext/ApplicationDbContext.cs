@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using InnoShop.User.Service.DataAccessLayer.Entities;
+using User.Service.DataAccessLayer.Entities;
 
 namespace InnoShop.User.Service.DataAccessLayer;
 
