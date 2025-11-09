@@ -5,21 +5,21 @@ namespace User.Service.PresentationLayer.Dtos;
 public class UserCreatedDto
 {
     [Required]
-    public int Id;
+    public int Id { get; set; }
 
     [Required]
-    public string FirstName = null!;
+    public string FirstName { get; set; } = null!;
 
     [Required]
-    public string LastName = null!;
+    public string LastName { get; set; } = null!;
 
     [Required]
-    public string Email = null!;
+    public string Email { get; set; } = null!;
 
     [Required]
-    public string Role = null!;
+    public string Role { get; set; } = null!;
 
     [Required]
-    public DateTime DateOfBirthday;
+    public DateTime DateOfBirthday { get; set; }
 
 }
