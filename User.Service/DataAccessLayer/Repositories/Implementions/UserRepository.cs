@@ -1,8 +1,7 @@
 using User.Service.DataAccessLayer.Entities;
-using User.Service.DataAccessLayer.Repositories;
 using Microsoft.EntityFrameworkCore;
 
-namespace InnoShop.User.Service.DataAccessLayer.Repositories;
+namespace User.Service.DataAccessLayer.Repositories;
 
 public class UserRepository(ApplicationDbContext _context) : IUserRepository
 {
@@ -24,7 +23,7 @@ public class UserRepository(ApplicationDbContext _context) : IUserRepository
         return await _context.Users.ToListAsync();
     }
 
-    public async Task<UserEntity?> GetUserByIdAsync(int id)
+    public async Task<UserEntity?> GetUserByIdAsync(string id)
     {
         return await _context.Users.FirstOrDefaultAsync(x => x.Id == id);
     }

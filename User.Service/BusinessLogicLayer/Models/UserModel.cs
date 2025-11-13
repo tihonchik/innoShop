@@ -1,17 +1,16 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace User.Service.BusinessLogicLayer.Models;
 
 public class UserModel
 {
-    public int Id;
+    public string Id { get; set; } = null!;
 
-    public string FirstName = null!;
+    public string UserName { get; set; } = null!;
 
-    public string LastName = null!;
+    public string UserLastName { get; set; } = null!;
 
-    public string Email = null!;
+    public string Email { get; set; } = null!;
 
-    public string Role = null!;
-
-    public DateTime DateOfBirthday;
-
+    public DateTime DateOfBirthday { get; set; }
 }

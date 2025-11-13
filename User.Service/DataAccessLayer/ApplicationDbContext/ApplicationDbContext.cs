@@ -1,14 +1,11 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using User.Service.DataAccessLayer.Entities;
 
-namespace InnoShop.User.Service.DataAccessLayer;
+namespace User.Service.DataAccessLayer;
 
-public class ApplicationDbContext : DbContext
+public class ApplicationDbContext : IdentityDbContext<UserEntity>
 {
-
-    public DbSet<UserEntity> Users { get; set; } = null!;
-
     public ApplicationDbContext(DbContextOptions options) : base(options)
     {
 

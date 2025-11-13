@@ -1,8 +1,8 @@
 using AutoMapper;
-using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using User.Service.BusinessLogicLayer.Models;
 using User.Service.BusinessLogicLayer.Services;
+using User.Service.BusinessLogicLayer.Models;
 using User.Service.PresentationLayer.Dtos;
 
 namespace User.Service.PresentationLayer.Controllers;
@@ -12,6 +12,7 @@ namespace User.Service.PresentationLayer.Controllers;
 public class UserController(IUserService _service, IMapper _mapper) : ControllerBase
 {
     [HttpGet]
+    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult<IEnumerable<UserCreatedDto>>> GetAllUsersAsync()
     {
         IEnumerable<UserModel> usersModel = await _service.GetAllUsersAsync();
@@ -21,7 +22,8 @@ public class UserController(IUserService _service, IMapper _mapper) : Controller
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<UserCreatedDto>> GetUserByIdAsync([FromRoute] int id)
+    [Authorize(Roles = Roles.User)]
+    public async Task<ActionResult<UserCreatedDto>> GetUserByIdAsync([FromRoute] string id)
     {
         UserModel userModel = await _service.GetUserByIdAsync(id);
         UserCreatedDto userDto = _mapper.Map<UserCreatedDto>(userModel);
@@ -29,6 +31,7 @@ public class UserController(IUserService _service, IMapper _mapper) : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult<UserCreatedDto>> AddUserAsync([FromBody] UserCreatingDto userCreatingDto)
     {
         UserModel userModel = _mapper.Map<UserModel>(userCreatingDto);
@@ -38,6 +41,7 @@ public class UserController(IUserService _service, IMapper _mapper) : Controller
     }
 
     [HttpPut]
+    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> UpdateUserAsync([FromBody] UserCreatingDto userUpdated)
     {
         UserModel userModel = _mapper.Map<UserModel>(userUpdated);
@@ -46,7 +50,8 @@ public class UserController(IUserService _service, IMapper _mapper) : Controller
     }
 
     [HttpDelete("{id}")]
-    public async Task<ActionResult> DeleteUserAsync([FromRoute] int id)
+    [Authorize(Roles = Roles.Admin)]
+    public async Task<ActionResult> DeleteUserAsync([FromRoute] string id)
     {
         await _service.DeleteUserAsync(id);
         return Ok();

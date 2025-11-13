@@ -15,7 +15,7 @@ public class UserService(IUserRepository _repositoty, IMapper _mapper) : IUserSe
         return userModel;
     }
 
-    public async Task DeleteUserAsync(int id)
+    public async Task DeleteUserAsync(string id)
     {
         UserEntity userEntity = await _repositoty.GetUserByIdAsync(id) ?? throw new KeyNotFoundException();
         await _repositoty.DeleteUserAsync(userEntity);
@@ -28,7 +28,7 @@ public class UserService(IUserRepository _repositoty, IMapper _mapper) : IUserSe
         return usersModel;
     }
 
-    public async Task<UserModel> GetUserByIdAsync(int id)
+    public async Task<UserModel> GetUserByIdAsync(string id)
     {
         UserEntity userEntity = await _repositoty.GetUserByIdAsync(id) ?? throw new KeyNotFoundException();
         UserModel userModel = _mapper.Map<UserModel>(userEntity);

@@ -6,7 +6,7 @@ public interface IUserRepository
 {
     public Task<IEnumerable<UserEntity>> GetAllUsersAsync();
 
-    public Task<UserEntity?> GetUserByIdAsync(int id);
+    public Task<UserEntity?> GetUserByIdAsync(string id);
 
     public Task<UserEntity> AddUserAsync(UserEntity user);
 

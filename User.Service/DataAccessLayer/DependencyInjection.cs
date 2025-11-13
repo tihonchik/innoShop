@@ -1,8 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
-using InnoShop.User.Service.DataAccessLayer;
 using User.Service.DataAccessLayer.Repositories;
-using InnoShop.User.Service.DataAccessLayer.Repositories;
 
 namespace User.Service.DataAccessLayer;
 
