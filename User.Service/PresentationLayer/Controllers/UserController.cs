@@ -31,7 +31,7 @@ public class UserController(IUserService _service, IMapper _mapper) : Controller
     }
 
     [HttpPost]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = Roles.Admin)]
     public async Task<ActionResult<UserCreatedDto>> AddUserAsync([FromBody] UserCreatingDto userCreatingDto)
     {
         UserModel userModel = _mapper.Map<UserModel>(userCreatingDto);

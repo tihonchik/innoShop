@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using User.Service.BusinessLogicLayer.Models;
@@ -14,6 +15,7 @@ namespace User.Service.PresentationLayer.Controllers;
 public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManager, IEmailSenderService _emailSender) : ControllerBase
 {
     [HttpPost("register")]
+    [AllowAnonymous]
     public async Task<ActionResult> Register([FromBody] RegisterDto registerDto)
     {
         UserEntity userEntity = _mapper.Map<UserEntity>(registerDto);
@@ -31,6 +33,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpPost("login")]
+    [AllowAnonymous]
     public async Task<ActionResult> Login([FromBody] LoginDto loginDto)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(loginDto.Email);
@@ -47,6 +50,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpGet("confirmEmail")]
+    [Authorize]
     public async Task<ActionResult> ConfirmEmail([FromQuery] ConfirmEmailDto confirmEmailDto)
     {
         UserEntity? userEntity = await _userManager.FindByIdAsync(confirmEmailDto.Id);
@@ -59,6 +63,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpPost("resendConfirmEmailLink")]
+    [Authorize]
     public async Task<ActionResult> ResendConfirmEmailLink([FromBody] EmailDto emailDto)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(emailDto.Email);
@@ -73,6 +78,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpPost("forgotPassword")]
+    [Authorize]
     public async Task<ActionResult> ForgotPassword([FromBody] ForgotPasswordDto forgotPasswordDto)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(forgotPasswordDto.Email);
@@ -86,6 +92,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpPost("resetPassword")]
+    [Authorize]
     public async Task<ActionResult> ResetPassword([FromBody] ResetPasswordDto resetPasswordDto)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(resetPasswordDto.Email);
