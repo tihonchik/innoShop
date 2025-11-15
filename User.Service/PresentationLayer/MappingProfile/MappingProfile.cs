@@ -14,6 +14,9 @@ public class MappingProfile : Profile
         CreateMap<UserCreatedDto, UserModel>().ReverseMap();
         CreateMap<UserCreatingDto, UserModel>();
 
+        CreateMap<UserCreatedDto, UserEntity>().ReverseMap();
+        CreateMap<UserCreatingDto, UserEntity>();
+
         CreateMap<RegisterDto, UserEntity>();
         CreateMap<LoginDto, UserEntity>();
     }

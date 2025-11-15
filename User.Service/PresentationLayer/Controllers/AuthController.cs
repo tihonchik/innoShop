@@ -50,7 +50,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpGet("confirmEmail")]
-    [Authorize]
+    [AllowAnonymous]
     public async Task<ActionResult> ConfirmEmail([FromQuery] ConfirmEmailDto confirmEmailDto)
     {
         UserEntity? userEntity = await _userManager.FindByIdAsync(confirmEmailDto.Id);
@@ -63,7 +63,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpPost("resendConfirmEmailLink")]
-    [Authorize]
+    [AllowAnonymous]
     public async Task<ActionResult> ResendConfirmEmailLink([FromBody] EmailDto emailDto)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(emailDto.Email);

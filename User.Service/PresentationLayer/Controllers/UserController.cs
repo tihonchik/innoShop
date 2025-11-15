@@ -4,29 +4,23 @@ using Microsoft.AspNetCore.Mvc;
 using User.Service.BusinessLogicLayer.Services;
 using User.Service.BusinessLogicLayer.Models;
 using User.Service.PresentationLayer.Dtos;
+using Microsoft.AspNetCore.Identity;
+using User.Service.DataAccessLayer.Entities;
 
 namespace User.Service.PresentationLayer.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class UserController(IUserService _service, IMapper _mapper) : ControllerBase
+public class UserController(IMapper _mapper, UserManager<UserEntity> _userManager) : ControllerBase
 {
-    [HttpGet]
-    [Authorize(Roles = Roles.User)]
-    public async Task<ActionResult<IEnumerable<UserCreatedDto>>> GetAllUsersAsync()
-    {
-        IEnumerable<UserModel> usersModel = await _service.GetAllUsersAsync();
-        IEnumerable<UserCreatedDto> usersDto = _mapper.Map<IEnumerable<UserCreatedDto>>(usersModel);
-
-        return Ok(usersDto);
-    }
-
     [HttpGet("{id}")]
     [Authorize(Roles = Roles.User)]
     public async Task<ActionResult<UserCreatedDto>> GetUserByIdAsync([FromRoute] string id)
     {
-        UserModel userModel = await _service.GetUserByIdAsync(id);
-        UserCreatedDto userDto = _mapper.Map<UserCreatedDto>(userModel);
+        UserEntity? userEntity = await _userManager.FindByIdAsync(id);
+        if (userEntity is null) return BadRequest();
+
+        UserCreatedDto userDto = _mapper.Map<UserCreatedDto>(userEntity);
         return Ok(userDto);
     }
 
@@ -34,18 +28,25 @@ public class UserController(IUserService _service, IMapper _mapper) : Controller
     [Authorize(Roles = Roles.Admin)]
     public async Task<ActionResult<UserCreatedDto>> AddUserAsync([FromBody] UserCreatingDto userCreatingDto)
     {
-        UserModel userModel = _mapper.Map<UserModel>(userCreatingDto);
-        userModel = await _service.AddUserAsync(userModel);
-        UserCreatedDto userCreatedDto = _mapper.Map<UserCreatedDto>(userModel);
+        UserEntity userEntity = _mapper.Map<UserEntity>(userCreatingDto);
+        IdentityResult result = await _userManager.CreateAsync(userEntity);
+        if (!result.Succeeded) return BadRequest(result.Errors);
+
+        UserCreatedDto userCreatedDto = _mapper.Map<UserCreatedDto>(userEntity);
         return Created(nameof(GetUserByIdAsync) + $"/{userCreatedDto.Id}", userCreatedDto);
     }
 
     [HttpPut]
     [Authorize(Roles = Roles.User)]
-    public async Task<ActionResult> UpdateUserAsync([FromBody] UserCreatingDto userUpdated)
+    public async Task<ActionResult> UpdateUserAsync([FromBody] UserCreatedDto userUpdated)
     {
-        UserModel userModel = _mapper.Map<UserModel>(userUpdated);
-        await _service.UpdateUserAsync(userModel);
+        UserEntity? userEntity = await _userManager.FindByIdAsync(userUpdated.Id);
+        if (userEntity is null) return BadRequest();
+
+        userEntity = _mapper.Map<UserEntity>(userUpdated);
+        IdentityResult result = await _userManager.UpdateAsync(userEntity);
+        if (!result.Succeeded) return BadRequest(result.Errors);
+
         return Ok();
     }
 
@@ -53,7 +54,40 @@ public class UserController(IUserService _service, IMapper _mapper) : Controller
     [Authorize(Roles = Roles.Admin)]
     public async Task<ActionResult> DeleteUserAsync([FromRoute] string id)
     {
-        await _service.DeleteUserAsync(id);
+        UserEntity? userEntity = await _userManager.FindByIdAsync(id);
+        if (userEntity is null) return BadRequest();
+
+        IdentityResult result = await _userManager.DeleteAsync(userEntity);
+        if (!result.Succeeded) return BadRequest(result.Errors);
+
+        return Ok();
+    }
+
+    [HttpDelete("softDelete/{id}")]
+    [Authorize(Roles = Roles.Admin)]
+    public async Task<ActionResult> SoftDeleteUserAsync([FromRoute] string id)
+    {
+        UserEntity? userEntity = await _userManager.FindByIdAsync(id);
+        if (userEntity is null) return BadRequest();
+
+        userEntity.SoftDelete = true;
+        IdentityResult result = await _userManager.UpdateAsync(userEntity);
+        if (!result.Succeeded) return BadRequest(result.Errors);
+
+        return Ok();
+    }
+
+    [HttpPut("restore/{id}")]
+    [Authorize(Roles = Roles.Admin)]
+    public async Task<ActionResult> RestoreUserAsync([FromRoute] string id)
+    {
+        UserEntity? userEntity = await _userManager.FindByIdAsync(id);
+        if (userEntity is null) return BadRequest();
+
+        userEntity.SoftDelete = false;
+        IdentityResult result = await _userManager.UpdateAsync(userEntity);
+        if (!result.Succeeded) return BadRequest(result.Errors);
+
         return Ok();
     }
 }
