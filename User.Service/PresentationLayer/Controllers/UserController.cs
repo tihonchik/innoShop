@@ -13,6 +13,16 @@ namespace User.Service.PresentationLayer.Controllers;
 [Route("api/[controller]")]
 public class UserController(IMapper _mapper, UserManager<UserEntity> _userManager) : ControllerBase
 {
+    [HttpGet]
+    [Authorize(Roles = Roles.User)]
+    public async Task<ActionResult<UserCreatedDto>> GetUsersAsync()
+    {
+        IEnumerable<UserEntity> users = _userManager.Users;
+
+        IEnumerable<UserCreatedDto> usersDto = _mapper.Map<IEnumerable<UserCreatedDto>>(users);
+        return Ok(usersDto);
+    }
+
     [HttpGet("{id}")]
     [Authorize(Roles = Roles.User)]
     public async Task<ActionResult<UserCreatedDto>> GetUserByIdAsync([FromRoute] string id)
