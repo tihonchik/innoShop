@@ -6,6 +6,7 @@ using User.Service.BusinessLogicLayer.Models;
 using User.Service.PresentationLayer.Dtos;
 using Microsoft.AspNetCore.Identity;
 using User.Service.DataAccessLayer.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace User.Service.PresentationLayer.Controllers;
 
@@ -17,7 +18,7 @@ public class UserController(IMapper _mapper, UserManager<UserEntity> _userManage
     [Authorize(Roles = Roles.User)]
     public async Task<ActionResult<UserCreatedDto>> GetUsersAsync()
     {
-        IEnumerable<UserEntity> users = _userManager.Users;
+        IEnumerable<UserEntity> users = await _userManager.Users.ToListAsync();
 
         IEnumerable<UserCreatedDto> usersDto = _mapper.Map<IEnumerable<UserCreatedDto>>(users);
         return Ok(usersDto);
