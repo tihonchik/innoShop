@@ -16,42 +16,42 @@ public class UserController(IMapper _mapper, UserManager<UserEntity> _userManage
 {
     [HttpGet]
     [Authorize(Roles = Roles.User)]
-    public async Task<ActionResult<UserCreatedDto>> GetUsersAsync()
+    public async Task<ActionResult<UserCreatedWithIdDto>> GetUsersAsync()
     {
         IEnumerable<UserEntity> users = await _userManager.Users.ToListAsync();
 
-        IEnumerable<UserCreatedDto> usersDto = _mapper.Map<IEnumerable<UserCreatedDto>>(users);
+        IEnumerable<UserCreatedWithIdDto> usersDto = _mapper.Map<IEnumerable<UserCreatedWithIdDto>>(users);
         return Ok(usersDto);
     }
 
     [HttpGet("{id}")]
     [Authorize(Roles = Roles.User)]
-    public async Task<ActionResult<UserCreatedDto>> GetUserByIdAsync([FromRoute] string id)
+    public async Task<ActionResult<UserCreatedWithIdDto>> GetUserByIdAsync([FromRoute] string id)
     {
         UserEntity? userEntity = await _userManager.FindByIdAsync(id);
         if (userEntity is null) return BadRequest();
 
-        UserCreatedDto userDto = _mapper.Map<UserCreatedDto>(userEntity);
+        UserCreatedWithIdDto userDto = _mapper.Map<UserCreatedWithIdDto>(userEntity);
         return Ok(userDto);
     }
 
     [HttpPost]
     [Authorize(Roles = Roles.Admin)]
-    public async Task<ActionResult<UserCreatedDto>> AddUserAsync([FromBody] UserCreatingDto userCreatingDto)
+    public async Task<ActionResult<UserCreatedWithIdDto>> AddUserAsync([FromBody] UserCreatingDto userCreatingDto)
     {
         UserEntity userEntity = _mapper.Map<UserEntity>(userCreatingDto);
         IdentityResult result = await _userManager.CreateAsync(userEntity);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        UserCreatedDto userCreatedDto = _mapper.Map<UserCreatedDto>(userEntity);
+        UserCreatedWithIdDto userCreatedDto = _mapper.Map<UserCreatedWithIdDto>(userEntity);
         return Created(nameof(GetUserByIdAsync) + $"/{userCreatedDto.Id}", userCreatedDto);
     }
 
-    [HttpPut]
+    [HttpPut("{id}")]
     [Authorize(Roles = Roles.User)]
-    public async Task<ActionResult> UpdateUserAsync([FromBody] UserCreatedDto userUpdated)
+    public async Task<ActionResult> UpdateUserAsync([FromBody] UserCreatedWithoutIdDto userUpdated, [FromRoute] string id)
     {
-        UserEntity? userEntity = await _userManager.FindByIdAsync(userUpdated.Id);
+        UserEntity? userEntity = await _userManager.FindByIdAsync(id);
         if (userEntity is null) return BadRequest();
 
         userEntity = _mapper.Map<UserEntity>(userUpdated);

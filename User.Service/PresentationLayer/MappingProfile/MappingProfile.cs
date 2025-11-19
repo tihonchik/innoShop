@@ -1,5 +1,4 @@
 using AutoMapper;
-using User.Service.BusinessLogicLayer.Models;
 using User.Service.DataAccessLayer.Entities;
 using User.Service.PresentationLayer.Dtos;
 
@@ -11,10 +10,9 @@ public class MappingProfile : Profile
 
     public MappingProfile()
     {
-        CreateMap<UserCreatedDto, UserModel>().ReverseMap();
-        CreateMap<UserCreatingDto, UserModel>();
 
-        CreateMap<UserCreatedDto, UserEntity>().ReverseMap();
+        CreateMap<UserCreatedWithIdDto, UserEntity>().ReverseMap();
+        CreateMap<UserCreatedWithoutIdDto, UserEntity>().ReverseMap();
         CreateMap<UserCreatingDto, UserEntity>();
 
         CreateMap<RegisterDto, UserEntity>();

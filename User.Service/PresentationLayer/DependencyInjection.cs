@@ -32,8 +32,6 @@ public static class DependencyInjection
         });
         services.AddAuthorization();
 
-        // services.AddIdentityApiEndpoints<UserEntity>().AddRoles<IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>();
-        // services.AddIdentity<UserEntity, IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>();
         services.AddIdentityCore<UserEntity>().AddRoles<IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>().AddUserManager<UserManager<UserEntity>>().AddDefaultTokenProviders();
 
 
@@ -44,8 +42,6 @@ public static class DependencyInjection
     {
 
         // app.UseMiddleware<ExeptionHandllingMiddleWare>();
-
-        // app.MapIdentityApi<UserEntity>();
 
         app.UseAuthentication();
         app.UseAuthorization();
