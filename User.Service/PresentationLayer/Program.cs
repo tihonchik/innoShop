@@ -12,7 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "";
 builder.Services.AddDataAccessLayer(connectionString);
 builder.Services.AddBusinessLogicLayer();
-builder.Services.AddPresentationLayer();
+builder.Services.AddPresentationLayer(builder.Configuration);
 
 builder.Services.AddControllers();
 
@@ -44,7 +44,6 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

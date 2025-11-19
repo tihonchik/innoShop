@@ -12,7 +12,7 @@ namespace User.Service.PresentationLayer.Controllers;
 
 [Controller]
 [Route("api/[controller]")]
-public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManager, IEmailSenderService _emailSender) : ControllerBase
+public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManager, IEmailSenderService _emailSender, IJwtService _jwtService) : ControllerBase
 {
     [HttpPost("register")]
     [AllowAnonymous]
@@ -44,7 +44,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
 
         List<Claim> claims = await GetClaimsIdentity(userEntity);
 
-        string jwt = JwtService.GenerateJwt(claims);
+        string jwt = _jwtService.GenerateJwt(claims);
 
         return Ok(jwt);
     }
@@ -67,6 +67,8 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(email);
         if (userEntity is null) return BadRequest();
+
+        if (userEntity.EmailConfirmed) return BadRequest();
 
         string confirmCode = await _userManager.GenerateEmailConfirmationTokenAsync(userEntity);
 
@@ -107,8 +109,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     {
         IList<string> roles = await _userManager.GetRolesAsync(userEntity);
 
-        List<Claim> claims = new List<Claim>();
-        claims.Add(new Claim(ClaimsIdentity.DefaultNameClaimType, userEntity.UserName ?? ""));
+        List<Claim> claims = [new Claim(ClaimsIdentity.DefaultNameClaimType, userEntity.UserName ?? "")];
         foreach (string role in roles)
         {
             claims.Add(new Claim(ClaimsIdentity.DefaultRoleClaimType, role));

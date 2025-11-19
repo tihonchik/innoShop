@@ -1,3 +1,4 @@
+using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -12,23 +13,27 @@ namespace User.Service.PresentationLayer;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddPresentationLayer(this IServiceCollection services)
+    public static IServiceCollection AddPresentationLayer(this IServiceCollection services, IConfiguration _configuration)
     {
         services.AddAutoMapper(typeof(MappingProfile));
+
+        services.Configure<JwtOptions>(_configuration.GetSection(JwtOptions.SectionName));
+        services.AddScoped<IJwtService, JwtService>();
+        JwtOptions jwtOptions = _configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? throw new ArgumentNullException();
 
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
         {
             options.TokenValidationParameters = new TokenValidationParameters
             {
                 ValidateAudience = true,
-                ValidAudience = JwtService.AUDIENCE,
+                ValidAudience = jwtOptions.Audience,
 
                 ValidateIssuer = true,
-                ValidIssuer = JwtService.ISSUER,
+                ValidIssuer = jwtOptions.Issuer,
 
                 ValidateLifetime = true,
 
-                IssuerSigningKey = JwtService.GenerateSymmetricSecurityKey(),
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.Key)),
                 ValidateIssuerSigningKey = true
             };
         });

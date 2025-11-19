@@ -1,34 +1,31 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using User.Service.BusinessLogicLayer.Options;
 
 namespace User.Service.BusinessLogicLayer.Services;
 
-public static class JwtService
+public class JwtService(IOptions<JwtOptions> options) : IJwtService
 {
-    public const string KEY = "goida_bru_innowise_oxlabistin_goida_goida";
+    private readonly JwtOptions _settings = options.Value;
 
-    public const string ISSUER = "eflkjweljfw";
-
-    public const string AUDIENCE = "vlkndvnwhfuiew";
-
-    public const int LIFETIMEINMINS = 10;
-
-    public static SymmetricSecurityKey GenerateSymmetricSecurityKey()
+    public SymmetricSecurityKey GenerateSymmetricSecurityKey()
     {
-        return new SymmetricSecurityKey(Encoding.UTF8.GetBytes(KEY));
+        return new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_settings.Key));
     }
 
-    public static string GenerateJwt(IEnumerable<Claim> claims)
+    public string GenerateJwt(IEnumerable<Claim> claims)
     {
         DateTime now = DateTime.Now;
         JwtSecurityToken jwt = new(
-            issuer: ISSUER,
-            audience: AUDIENCE,
+            issuer: _settings.Issuer,
+            audience: _settings.Audience,
             notBefore: now,
             claims: claims,
-            expires: now.AddMinutes(LIFETIMEINMINS),
+            expires: now.AddMinutes(_settings.LifeTimeInMins),
             signingCredentials: new SigningCredentials(GenerateSymmetricSecurityKey(), SecurityAlgorithms.HmacSha256)
         );
         string encodedJwt = new JwtSecurityTokenHandler().WriteToken(jwt);

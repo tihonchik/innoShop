@@ -24,19 +24,11 @@ public class EmailSenderEmail : IEmailSenderService
             Text = textContent
         };
 
-        using SmtpClient client = new SmtpClient();
+        using SmtpClient client = new();
         await client.ConnectAsync(smtpServer, smtpPort, true);
 
         client.Authenticate(smtpUserName, smtpPassword);
 
-        try
-        {
-            string Result = client.Send(message);
-        }
-        catch
-        {
-            //TODO ---
-        }
-
+        string Result = client.Send(message);
     }
 }

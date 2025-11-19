@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Mail;
 using Microsoft.EntityFrameworkCore;
 using User.Service.PresentationLayer.Dtos;
 
