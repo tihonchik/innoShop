@@ -37,7 +37,7 @@ public class ExeptionHandllingMiddleWare(RequestDelegate _next, ILogger<Exeption
         response.StatusCode = (int)statusCode;
         response.ContentType = "application/json";
 
-        ErrorDto errorDto = new()
+        ErrorDto errorDto = new ErrorDto
         {
             Message = message,
             StatusCode = statusCode

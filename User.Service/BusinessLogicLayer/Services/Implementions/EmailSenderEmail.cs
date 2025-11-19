@@ -15,7 +15,7 @@ public class EmailSenderEmail : IEmailSenderService
 
     public async Task SendEmailAsync(string toEmail, string toName, string subject, string textContent)
     {
-        MimeMessage message = new MimeMessage();
+        MimeMessage message = new();
         message.From.Add(new MailboxAddress(senderEmail, senderEmail));
         message.To.Add(new MailboxAddress(toEmail, toName));
         message.Subject = subject;
@@ -35,7 +35,7 @@ public class EmailSenderEmail : IEmailSenderService
         }
         catch
         {
-
+            //TODO ---
         }
 
     }

@@ -1,4 +1,4 @@
-namespace User.Service.BusinessLogicLayer.Models;
+namespace User.Service.BusinessLogicLayer.Options;
 
 public static class Roles
 {

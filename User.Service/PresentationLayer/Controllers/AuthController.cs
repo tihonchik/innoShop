@@ -3,7 +3,7 @@ using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using User.Service.BusinessLogicLayer.Models;
+using User.Service.BusinessLogicLayer.Options;
 using User.Service.BusinessLogicLayer.Services;
 using User.Service.DataAccessLayer.Entities;
 using User.Service.PresentationLayer.Dtos;
@@ -27,7 +27,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
         result = await _userManager.AddToRoleAsync(userEntity, Roles.User);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        await ResendConfirmEmailLink(new EmailDto() { Email = registerDto.Email });
+        await ResendConfirmEmailLink(registerDto.Email);
 
         return Ok();
     }
@@ -50,7 +50,6 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpGet("confirmEmail")]
-    [AllowAnonymous]
     public async Task<ActionResult> ConfirmEmail([FromQuery] ConfirmEmailDto confirmEmailDto)
     {
         UserEntity? userEntity = await _userManager.FindByIdAsync(confirmEmailDto.Id);
@@ -62,11 +61,11 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
         return Ok();
     }
 
-    [HttpPost("resendConfirmEmailLink")]
-    [AllowAnonymous]
-    public async Task<ActionResult> ResendConfirmEmailLink([FromBody] EmailDto emailDto)
+    [HttpGet("resendConfirmEmailLink")]
+    [Authorize(Roles = Roles.User)]
+    public async Task<ActionResult> ResendConfirmEmailLink([FromQuery] string email)
     {
-        UserEntity? userEntity = await _userManager.FindByEmailAsync(emailDto.Email);
+        UserEntity? userEntity = await _userManager.FindByEmailAsync(email);
         if (userEntity is null) return BadRequest();
 
         string confirmCode = await _userManager.GenerateEmailConfirmationTokenAsync(userEntity);
@@ -78,7 +77,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpPost("forgotPassword")]
-    [Authorize]
+    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> ForgotPassword([FromBody] ForgotPasswordDto forgotPasswordDto)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(forgotPasswordDto.Email);
@@ -91,8 +90,8 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
         return Ok();
     }
 
-    [HttpPost("resetPassword")]
-    [Authorize]
+    [HttpPatch("resetPassword")]
+    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> ResetPassword([FromBody] ResetPasswordDto resetPasswordDto)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(resetPasswordDto.Email);

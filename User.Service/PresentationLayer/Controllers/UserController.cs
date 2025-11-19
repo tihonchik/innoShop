@@ -2,11 +2,11 @@ using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using User.Service.BusinessLogicLayer.Services;
-using User.Service.BusinessLogicLayer.Models;
 using User.Service.PresentationLayer.Dtos;
 using Microsoft.AspNetCore.Identity;
 using User.Service.DataAccessLayer.Entities;
 using Microsoft.EntityFrameworkCore;
+using User.Service.BusinessLogicLayer.Options;
 
 namespace User.Service.PresentationLayer.Controllers;
 
@@ -74,12 +74,14 @@ public class UserController(IMapper _mapper, UserManager<UserEntity> _userManage
         return Ok();
     }
 
-    [HttpDelete("softDelete/{id}")]
+    [HttpPatch("softDelete/{id}")]
     [Authorize(Roles = Roles.Admin)]
     public async Task<ActionResult> SoftDeleteUserAsync([FromRoute] string id)
     {
         UserEntity? userEntity = await _userManager.FindByIdAsync(id);
         if (userEntity is null) return BadRequest();
+
+        if (userEntity.SoftDelete) return BadRequest();
 
         userEntity.SoftDelete = true;
         IdentityResult result = await _userManager.UpdateAsync(userEntity);
@@ -88,12 +90,14 @@ public class UserController(IMapper _mapper, UserManager<UserEntity> _userManage
         return Ok();
     }
 
-    [HttpPut("restore/{id}")]
+    [HttpPatch("restore/{id}")]
     [Authorize(Roles = Roles.Admin)]
     public async Task<ActionResult> RestoreUserAsync([FromRoute] string id)
     {
         UserEntity? userEntity = await _userManager.FindByIdAsync(id);
         if (userEntity is null) return BadRequest();
+
+        if (!userEntity.SoftDelete) return BadRequest();
 
         userEntity.SoftDelete = false;
         IdentityResult result = await _userManager.UpdateAsync(userEntity);

@@ -2,16 +2,11 @@ using System.ComponentModel.DataAnnotations;
 
 namespace User.Service.PresentationLayer.Dtos;
 
-public class ResetPasswordDto
+public class ResetPasswordDto : EmailDto
 {
-    [Required]
-    [EmailAddress]
-    public string Email { get; set; } = null!;
-
     [Required]
     public string NewPassword { get; set; } = null!;
 
     [Required]
     public string Code { get; set; } = null!;
-
 }

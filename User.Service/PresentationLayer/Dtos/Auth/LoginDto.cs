@@ -2,12 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace User.Service.PresentationLayer.Dtos;
 
-public class LoginDto
+public class LoginDto : EmailDto
 {
-    [Required]
-    [EmailAddress]
-    public string Email { get; set; } = null!;
-
     [Required]
     public string Password { get; set; } = null!;
 }

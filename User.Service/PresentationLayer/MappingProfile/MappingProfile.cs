@@ -7,10 +7,8 @@ namespace User.Service.PresentationLayer;
 
 public class MappingProfile : Profile
 {
-
     public MappingProfile()
     {
-
         CreateMap<UserCreatedWithIdDto, UserEntity>().ReverseMap();
         CreateMap<UserCreatedWithoutIdDto, UserEntity>().ReverseMap();
         CreateMap<UserCreatingDto, UserEntity>();

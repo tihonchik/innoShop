@@ -1,4 +1,4 @@
-namespace Product.Service.DataAccessLayer.Entities;
+namespace Product.Service.BusinessLogicLayer.Entities;
 
 public class ProductModel
 {

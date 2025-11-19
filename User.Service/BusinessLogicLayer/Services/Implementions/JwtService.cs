@@ -17,14 +17,13 @@ public static class JwtService
 
     public static SymmetricSecurityKey GenerateSymmetricSecurityKey()
     {
-
         return new SymmetricSecurityKey(Encoding.UTF8.GetBytes(KEY));
     }
 
     public static string GenerateJwt(IEnumerable<Claim> claims)
     {
         DateTime now = DateTime.Now;
-        JwtSecurityToken jwt = new JwtSecurityToken(
+        JwtSecurityToken jwt = new(
             issuer: ISSUER,
             audience: AUDIENCE,
             notBefore: now,

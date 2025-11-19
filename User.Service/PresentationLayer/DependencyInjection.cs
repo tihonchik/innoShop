@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
+using User.Service.BusinessLogicLayer.Options;
 using User.Service.BusinessLogicLayer.Services;
 using User.Service.DataAccessLayer;
 using User.Service.DataAccessLayer.Entities;
@@ -30,7 +32,10 @@ public static class DependencyInjection
                 ValidateIssuerSigningKey = true
             };
         });
-        services.AddAuthorization();
+        services.AddAuthorization(options =>
+        {
+            options.DefaultPolicy = new AuthorizationPolicyBuilder().RequireRole(Roles.Admin).Build();
+        });
 
         services.AddIdentityCore<UserEntity>().AddRoles<IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>().AddUserManager<UserManager<UserEntity>>().AddDefaultTokenProviders();
 

@@ -3,7 +3,7 @@ using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using User.Service.BusinessLogicLayer.Models;
+using User.Service.BusinessLogicLayer.Options;
 using User.Service.BusinessLogicLayer.Services;
 using User.Service.DataAccessLayer.Entities;
 using User.Service.PresentationLayer.Dtos;
@@ -16,6 +16,7 @@ namespace User.Service.PresentationLayer.Controllers;
 public class RoleController(UserManager<UserEntity> _userManager) : ControllerBase
 {
     [HttpPost("addToRole")]
+    [Authorize]
     public async Task<ActionResult> AddToRole([FromBody] RoleMove roleMove)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);
@@ -27,6 +28,7 @@ public class RoleController(UserManager<UserEntity> _userManager) : ControllerBa
     }
 
     [HttpPost("removeFromRole")]
+    [Authorize]
     public async Task<ActionResult> RemoveFromRole([FromBody] RoleMove roleMove)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);
@@ -38,6 +40,7 @@ public class RoleController(UserManager<UserEntity> _userManager) : ControllerBa
     }
 
     [HttpPost("addToRoles")]
+    [Authorize]
     public async Task<ActionResult> AddToRoles([FromBody] RolesMove roleMove)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);
@@ -49,6 +52,7 @@ public class RoleController(UserManager<UserEntity> _userManager) : ControllerBa
     }
 
     [HttpPost("removeFromRoles")]
+    [Authorize]
     public async Task<ActionResult> RemoveFromRoles([FromBody] RolesMove roleMove)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);

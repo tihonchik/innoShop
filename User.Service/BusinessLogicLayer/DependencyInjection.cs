@@ -1,5 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using User.Service.BusinessLogicLayer.Models;
 using User.Service.BusinessLogicLayer.Services;
 
 namespace User.Service.BusinessLogicLayer;

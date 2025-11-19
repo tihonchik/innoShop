@@ -4,7 +4,7 @@ using User.Service.BusinessLogicLayer;
 using User.Service.DataAccessLayer;
 using User.Service.PresentationLayer;
 using Microsoft.OpenApi.Models;
-using User.Service.BusinessLogicLayer.Models;
+using User.Service.BusinessLogicLayer.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +16,6 @@ builder.Services.AddPresentationLayer();
 
 builder.Services.AddControllers();
 
-builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
     options.AddSecurityDefinition(JwtBearerDefaults.AuthenticationScheme, new OpenApiSecurityScheme
