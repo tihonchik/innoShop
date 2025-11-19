@@ -4,10 +4,6 @@ using User.Service.DataAccessLayer.Entities;
 
 namespace User.Service.DataAccessLayer;
 
-public class ApplicationDbContext : IdentityDbContext<UserEntity>
+public class ApplicationDbContext(DbContextOptions options) : IdentityDbContext<UserEntity>(options)
 {
-    public ApplicationDbContext(DbContextOptions options) : base(options)
-    {
-
-    }
 }
