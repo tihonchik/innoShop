@@ -20,6 +20,7 @@ public class ExeptionHandllingMiddleWare(RequestDelegate _next, ILogger<Exeption
             {
                 KeyNotFoundException => (HttpStatusCode.NotFound, "Resource not found"),
                 DbUpdateException => (HttpStatusCode.BadRequest, "The specified entity does not exist"),
+                ArgumentException => (HttpStatusCode.BadRequest, "Bad argument"),
                 _ => (HttpStatusCode.InternalServerError, "Internal Server Error")
 
             };

@@ -10,6 +10,7 @@ public static class DependencyInjection
     public static IServiceCollection AddBusinessLogicLayer(this IServiceCollection services)
     {
         services.AddScoped<IEmailSenderService, EmailSenderEmail>();
+        services.AddScoped<IUserService, UserService>();
 
         return services;
     }

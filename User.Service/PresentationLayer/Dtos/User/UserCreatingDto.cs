@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace User.Service.PresentationLayer.Dtos;
 
-public class UserCreatingDto
+public class UserCreatingDto()
 {
     [Required]
     public string UserName { get; set; } = null!;

@@ -12,11 +12,10 @@ namespace User.Service.PresentationLayer.Controllers;
 
 [Controller]
 [Route("api/[controller]")]
-[Authorize(Roles = Roles.Admin)]
+[Authorize]
 public class RoleController(UserManager<UserEntity> _userManager) : ControllerBase
 {
     [HttpPost("addToRole")]
-    [Authorize]
     public async Task<ActionResult> AddToRole([FromBody] RoleMove roleMove)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);
@@ -27,8 +26,7 @@ public class RoleController(UserManager<UserEntity> _userManager) : ControllerBa
         return Ok();
     }
 
-    [HttpPost("removeFromRole")]
-    [Authorize]
+    [HttpDelete("removeFromRole")]
     public async Task<ActionResult> RemoveFromRole([FromBody] RoleMove roleMove)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);
@@ -40,7 +38,6 @@ public class RoleController(UserManager<UserEntity> _userManager) : ControllerBa
     }
 
     [HttpPost("addToRoles")]
-    [Authorize]
     public async Task<ActionResult> AddToRoles([FromBody] RolesMove roleMove)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);
@@ -51,8 +48,7 @@ public class RoleController(UserManager<UserEntity> _userManager) : ControllerBa
         return Ok();
     }
 
-    [HttpPost("removeFromRoles")]
-    [Authorize]
+    [HttpDelete("removeFromRoles")]
     public async Task<ActionResult> RemoveFromRoles([FromBody] RolesMove roleMove)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);

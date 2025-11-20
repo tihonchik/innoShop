@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using User.Service.BusinessLogicLayer.Options;
 using User.Service.BusinessLogicLayer.Services;
 using User.Service.DataAccessLayer.Entities;
+using User.Service.PresentationLayer.Attributes;
 using User.Service.PresentationLayer.Dtos;
 
 namespace User.Service.PresentationLayer.Controllers;
@@ -15,7 +16,7 @@ namespace User.Service.PresentationLayer.Controllers;
 public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManager, IEmailSenderService _emailSender, IJwtService _jwtService) : ControllerBase
 {
     [HttpPost("register")]
-    [AllowAnonymous]
+    [AllowAnonymousOnly]
     public async Task<ActionResult> Register([FromBody] RegisterDto registerDto)
     {
         UserEntity userEntity = _mapper.Map<UserEntity>(registerDto);
@@ -33,7 +34,7 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpPost("login")]
-    [AllowAnonymous]
+    [AllowAnonymousOnly]
     public async Task<ActionResult> Login([FromBody] LoginDto loginDto)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(loginDto.Email);
@@ -79,7 +80,6 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpPost("forgotPassword")]
-    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> ForgotPassword([FromBody] ForgotPasswordDto forgotPasswordDto)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(forgotPasswordDto.Email);
@@ -93,7 +93,6 @@ public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManage
     }
 
     [HttpPatch("resetPassword")]
-    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> ResetPassword([FromBody] ResetPasswordDto resetPasswordDto)
     {
         UserEntity? userEntity = await _userManager.FindByEmailAsync(resetPasswordDto.Email);
