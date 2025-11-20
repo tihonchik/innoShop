@@ -12,7 +12,7 @@ namespace User.Service.PresentationLayer.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class UserController(IMapper _mapper, UserService _userService) : ControllerBase
+public class UserController(IMapper _mapper, IUserService _userService) : ControllerBase
 {
     [HttpGet]
     [Authorize(Roles = Roles.User)]

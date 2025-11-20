@@ -11,6 +11,8 @@ public static class DependencyInjection
     {
         services.AddScoped<IEmailSenderService, EmailSenderEmail>();
         services.AddScoped<IUserService, UserService>();
+        services.AddScoped<IRoleService, RoleService>();
+        services.AddScoped<IAuthService, AuthService>();
 
         return services;
     }

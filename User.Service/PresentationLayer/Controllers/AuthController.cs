@@ -13,108 +13,69 @@ namespace User.Service.PresentationLayer.Controllers;
 
 [Controller]
 [Route("api/[controller]")]
-public class AuthController(IMapper _mapper, UserManager<UserEntity> _userManager, IEmailSenderService _emailSender, IJwtService _jwtService) : ControllerBase
+public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, IAuthService _authService) : ControllerBase
 {
     [HttpPost("register")]
     [AllowAnonymousOnly]
-    public async Task<ActionResult> Register([FromBody] RegisterDto registerDto)
+    public async Task<ActionResult> RegisterAsync([FromBody] RegisterDto registerDto)
     {
         UserEntity userEntity = _mapper.Map<UserEntity>(registerDto);
         userEntity.UserName = userEntity.Email;
 
-        IdentityResult result = await _userManager.CreateAsync(userEntity, registerDto.Password);
+        IdentityResult result = await _authService.RegisterAsync(userEntity, registerDto.Password);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        result = await _userManager.AddToRoleAsync(userEntity, Roles.User);
-        if (!result.Succeeded) return BadRequest(result.Errors);
-
-        await ResendConfirmEmailLink(registerDto.Email);
+        await ResendConfirmEmailLinkAsync(registerDto.Email);
 
         return Ok();
     }
 
     [HttpPost("login")]
     [AllowAnonymousOnly]
-    public async Task<ActionResult> Login([FromBody] LoginDto loginDto)
+    public async Task<ActionResult> LoginAsync([FromBody] LoginDto loginDto)
     {
-        UserEntity? userEntity = await _userManager.FindByEmailAsync(loginDto.Email);
-        if (userEntity is null) return Unauthorized();
-        var result = await _userManager.CheckPasswordAsync(userEntity, loginDto.Password);
-
-        if (!result) return Unauthorized();
-
-        List<Claim> claims = await GetClaimsIdentity(userEntity);
-
-        string jwt = _jwtService.GenerateJwt(claims);
+        string jwt = await _authService.LoginAsync(loginDto.Email, loginDto.Password);
 
         return Ok(jwt);
     }
 
     [HttpGet("confirmEmail")]
-    public async Task<ActionResult> ConfirmEmail([FromQuery] ConfirmEmailDto confirmEmailDto)
+    public async Task<ActionResult> ConfirmEmailAsync([FromQuery] ConfirmEmailDto confirmEmailDto)
     {
-        UserEntity? userEntity = await _userManager.FindByIdAsync(confirmEmailDto.Id);
-        if (userEntity is null) return BadRequest();
-
-        IdentityResult result = await _userManager.ConfirmEmailAsync(userEntity, confirmEmailDto.Code);
-        if (!result.Succeeded) return BadRequest();
+        IdentityResult result = await _authService.ConfirmEmailAsync(confirmEmailDto.Email, confirmEmailDto.Code);
+        if (!result.Succeeded) return BadRequest(result.Errors);
 
         return Ok();
     }
 
     [HttpGet("resendConfirmEmailLink")]
     [Authorize(Roles = Roles.User)]
-    public async Task<ActionResult> ResendConfirmEmailLink([FromQuery] string email)
+    public async Task<ActionResult> ResendConfirmEmailLinkAsync([FromQuery] string email)
     {
-        UserEntity? userEntity = await _userManager.FindByEmailAsync(email);
-        if (userEntity is null) return BadRequest();
+        string code = await _authService.GetCodeConfirmEmailAsync(email);
 
-        if (userEntity.EmailConfirmed) return BadRequest();
-
-        string confirmCode = await _userManager.GenerateEmailConfirmationTokenAsync(userEntity);
-
-        var confirmLink = Url.Action("confirmEmail", "Auth", new { Id = userEntity.Id, code = confirmCode }, Request.Scheme);
-        await _emailSender.SendEmailAsync(userEntity.Email!, userEntity.Email!, "Confrim email", $"Please config email. Use this link: {confirmLink}");
+        string confirmLink = Url.Action("confirmEmail", "Auth", new { Email = email, Code = code }, Request.Scheme)!;
+        await _emailSender.SendEmailAsync(email, email, "Confrim email", $"Please config email. Use this link: {confirmLink}");
 
         return Ok();
     }
 
     [HttpPost("forgotPassword")]
-    public async Task<ActionResult> ForgotPassword([FromBody] ForgotPasswordDto forgotPasswordDto)
+    public async Task<ActionResult> ForgotPasswordAsync([FromBody] ForgotPasswordDto forgotPasswordDto)
     {
-        UserEntity? userEntity = await _userManager.FindByEmailAsync(forgotPasswordDto.Email);
-        if (userEntity is null) return BadRequest();
+        string forgotCode = await _authService.ForgotPasswordAsync(forgotPasswordDto.Email);
 
-        string forgotCode = await _userManager.GeneratePasswordResetTokenAsync(userEntity);
-
-        await _emailSender.SendEmailAsync(userEntity.Email!, userEntity.Email!, "Confrim email", $"Please use this code to reset password: {forgotCode}");
+        await _emailSender.SendEmailAsync(forgotPasswordDto.Email, forgotPasswordDto.Email, "Confrim email", $"Please use this code to reset password: {forgotCode}");
 
         return Ok();
     }
 
     [HttpPatch("resetPassword")]
-    public async Task<ActionResult> ResetPassword([FromBody] ResetPasswordDto resetPasswordDto)
+    public async Task<ActionResult> ResetPasswordAsync([FromBody] ResetPasswordDto resetPasswordDto)
     {
-        UserEntity? userEntity = await _userManager.FindByEmailAsync(resetPasswordDto.Email);
-        if (userEntity is null) return BadRequest();
-
-        IdentityResult result = await _userManager.ResetPasswordAsync(userEntity, resetPasswordDto.Code, resetPasswordDto.NewPassword);
-        if (!result.Succeeded) return BadRequest();
+        IdentityResult result = await _authService.ResetPasswordAsync(resetPasswordDto.Email, resetPasswordDto.NewPassword, resetPasswordDto.Code);
+        if (!result.Succeeded) return BadRequest(result.Errors);
 
         return Ok();
     }
-
-    private async Task<List<Claim>> GetClaimsIdentity(UserEntity userEntity)
-    {
-        IList<string> roles = await _userManager.GetRolesAsync(userEntity);
-
-        List<Claim> claims = [new Claim(ClaimsIdentity.DefaultNameClaimType, userEntity.UserName ?? "")];
-        foreach (string role in roles)
-        {
-            claims.Add(new Claim(ClaimsIdentity.DefaultRoleClaimType, role));
-        }
-
-        return claims;
-    }
-
 }

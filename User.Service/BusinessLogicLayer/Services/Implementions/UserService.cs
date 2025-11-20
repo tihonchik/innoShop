@@ -37,24 +37,29 @@ public class UserService(UserManager<UserEntity> _userManager) : IUserService
         return await _userManager.FindByIdAsync(id) ?? throw new KeyNotFoundException();
     }
 
+    public async Task<UserEntity> GetUserByIdWithOutGlobalFilterAsync(string id)
+    {
+        return await _userManager.Users.IgnoreQueryFilters().FirstOrDefaultAsync(x => x.Id == id) ?? throw new KeyNotFoundException();
+    }
+
     public async Task<IdentityResult> RestoreUserAsync(string id)
     {
-        UserEntity userEntity = await GetUserByIdAsync(id);
+        UserEntity userEntity = await GetUserByIdWithOutGlobalFilterAsync(id);
 
-        if (userEntity.SoftDelete) throw new ArgumentException();
+        if (!userEntity.SoftDelete) throw new ArgumentException();
 
-        userEntity.SoftDelete = true;
+        userEntity.SoftDelete = false;
         IdentityResult result = await _userManager.UpdateAsync(userEntity);
         return result;
     }
 
     public async Task<IdentityResult> SoftDeleteUserAsync(string id)
     {
-        UserEntity userEntity = await GetUserByIdAsync(id);
+        UserEntity userEntity = await GetUserByIdWithOutGlobalFilterAsync(id);
 
-        if (!userEntity.SoftDelete) throw new ArgumentException();
+        if (userEntity.SoftDelete) throw new ArgumentException();
 
-        userEntity.SoftDelete = false;
+        userEntity.SoftDelete = true;
         IdentityResult result = await _userManager.UpdateAsync(userEntity);
         return result;
     }

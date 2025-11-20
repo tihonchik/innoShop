@@ -13,47 +13,43 @@ namespace User.Service.PresentationLayer.Controllers;
 [Controller]
 [Route("api/[controller]")]
 [Authorize]
-public class RoleController(UserManager<UserEntity> _userManager) : ControllerBase
+public class RoleController(UserService _userService, RoleService _roleService) : ControllerBase
 {
     [HttpPost("addToRole")]
-    public async Task<ActionResult> AddToRole([FromBody] RoleMove roleMove)
+    public async Task<ActionResult> AddToRoleAsync([FromBody] RoleMove roleMove)
     {
-        UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);
-        if (userEntity is null) return BadRequest();
-        IdentityResult result = await _userManager.AddToRoleAsync(userEntity, roleMove.NameRole);
+        UserEntity userEntity = await _userService.GetUserByIdAsync(roleMove.Id);
+        IdentityResult result = await _roleService.AddToRoleAsync(userEntity, roleMove.NameRole);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
         return Ok();
     }
 
     [HttpDelete("removeFromRole")]
-    public async Task<ActionResult> RemoveFromRole([FromBody] RoleMove roleMove)
+    public async Task<ActionResult> RemoveFromRoleAsync([FromBody] RoleMove roleMove)
     {
-        UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);
-        if (userEntity is null) return BadRequest();
-        IdentityResult result = await _userManager.RemoveFromRoleAsync(userEntity, roleMove.NameRole);
+        UserEntity userEntity = await _userService.GetUserByIdAsync(roleMove.Id);
+        IdentityResult result = await _roleService.RemoveFromRoleAsync(userEntity, roleMove.NameRole);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
         return Ok();
     }
 
     [HttpPost("addToRoles")]
-    public async Task<ActionResult> AddToRoles([FromBody] RolesMove roleMove)
+    public async Task<ActionResult> AddToRolesAsync([FromBody] RolesMove roleMove)
     {
-        UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);
-        if (userEntity is null) return BadRequest();
-        IdentityResult result = await _userManager.AddToRolesAsync(userEntity, roleMove.NameRoles);
+        UserEntity userEntity = await _userService.GetUserByIdAsync(roleMove.Id);
+        IdentityResult result = await _roleService.AddToRolesAsync(userEntity, roleMove.NameRoles);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
         return Ok();
     }
 
     [HttpDelete("removeFromRoles")]
-    public async Task<ActionResult> RemoveFromRoles([FromBody] RolesMove roleMove)
+    public async Task<ActionResult> RemoveFromRolesAsync([FromBody] RolesMove roleMove)
     {
-        UserEntity? userEntity = await _userManager.FindByEmailAsync(roleMove.Email);
-        if (userEntity is null) return BadRequest();
-        IdentityResult result = await _userManager.RemoveFromRolesAsync(userEntity, roleMove.NameRoles);
+        UserEntity userEntity = await _userService.GetUserByIdAsync(roleMove.Id);
+        IdentityResult result = await _roleService.RemoveFromRolesAsync(userEntity, roleMove.NameRoles);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
         return Ok();

@@ -5,8 +5,7 @@ namespace User.Service.PresentationLayer.Dtos;
 public class RoleMove
 {
     [Required]
-    [EmailAddress]
-    public string Email { get; set; } = null!;
+    public string Id { get; set; } = null!;
 
     [Required]
     public string NameRole { get; set; } = null!;

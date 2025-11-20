@@ -9,6 +9,8 @@ public interface IUserService
 
     public Task<UserEntity> GetUserByIdAsync(string id);
 
+    public Task<UserEntity> GetUserByIdWithOutGlobalFilterAsync(string id);
+
     public Task<UserEntity> GetUserByEmailAsync(string id);
 
     public Task<IdentityResult> AddUserAsync(UserEntity userEntity);
