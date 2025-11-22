@@ -1,6 +1,6 @@
-namespace Product.Service.BusinessLogicLayer.Entities;
+namespace Product.Service.PresentationLayer.Dtos;
 
-public class ProductModel
+public class ProductCreatedDto
 {
     public string Id { get; set; } = null!;
 
@@ -14,5 +14,6 @@ public class ProductModel
 
     public string UserId { get; set; } = null!;
 
-    public DateTime DateCreated { get; set; }
+    public DateTime DateCreated { get; set; } = DateTime.Now;
+
 }

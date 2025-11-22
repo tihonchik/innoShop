@@ -1,38 +1,56 @@
-using AutoMapper;
-using Product.Service.BusinessLogicLayer.Entities;
 using Product.Service.DataAccessLayer.Entities;
 using Product.Service.DataAccessLayer.Repositories;
 
-namespace Product.Service.BusinessLogicLayer.Repositories;
+namespace Product.Service.BusinessLogicLayer.Services;
 
-public class ProductService(IProductRepository _repository, IMapper _mapper) : IProductService
+public class ProductService(IProductRepository _repository) : IProductService
 {
-    public async Task<ProductModel> AddProduct(ProductModel productModel)
+    public async Task<ProductEntity> AddProductAsync(ProductEntity productEntity)
     {
-        ProductEntity productEntity = _mapper.Map<ProductEntity>(productModel);
-        productEntity = await _repository.AddProduct(productEntity);
-        productModel = _mapper.Map<ProductModel>(productEntity);
-        return productModel;
+        productEntity = await _repository.AddProductAsync(productEntity);
+        return productEntity;
     }
 
-    public async Task DeleteProduct(ProductModel productModel)
+    public async Task DeleteProductAsync(string id)
     {
-        ProductEntity productEntity = _mapper.Map<ProductEntity>(productModel);
-        await _repository.DeleteProduct(productEntity);
+        ProductEntity productEntity = await GetProductByIdAsync(id);
+        await _repository.DeleteProductAsync(productEntity);
     }
 
-    public Task<IEnumerable<ProductModel>> GetAllProducts()
+    public async Task<IEnumerable<ProductEntity>> GetAllProductsAsync()
     {
-        throw new NotImplementedException();
+        return await _repository.GetAllProductsAsync();
     }
 
-    public Task<ProductModel> GetProductById(string id)
+    public async Task<ProductEntity> GetProductByIdAsync(string id)
     {
-        throw new NotImplementedException();
+        return await _repository.GetProductByIdAsync(id) ?? throw new KeyNotFoundException();
     }
 
-    public Task UpdateProduct(ProductModel UpdatedproductModel)
+    public async Task RestoreProductAsync(string id)
     {
-        throw new NotImplementedException();
+        ProductEntity existingProductEntity = await _repository.GetProductByIdIgnoreQueryFiltersAsync(id) ?? throw new KeyNotFoundException();
+        if (!existingProductEntity.SoftDelete) throw new ArgumentException();
+
+        ProductEntity updatedProductEntity = existingProductEntity.Clone();
+        updatedProductEntity.SoftDelete = false;
+        await _repository.UpdateProductAsync(updatedProductEntity, existingProductEntity);
+
+    }
+
+    public async Task SoftDeleteProductAsync(string id)
+    {
+        ProductEntity existingProductEntity = await _repository.GetProductByIdIgnoreQueryFiltersAsync(id) ?? throw new KeyNotFoundException();
+        if (existingProductEntity.SoftDelete) throw new ArgumentException();
+
+        ProductEntity updatedProductEntity = existingProductEntity.Clone();
+        updatedProductEntity.SoftDelete = true;
+        await _repository.UpdateProductAsync(updatedProductEntity, existingProductEntity);
+    }
+
+    public async Task UpdateProductAsync(ProductEntity updatedproductEntity)
+    {
+        ProductEntity existingProductEntityawait = await GetProductByIdAsync(updatedproductEntity.Id);
+        await _repository.UpdateProductAsync(updatedproductEntity, existingProductEntityawait);
     }
 }

@@ -1,16 +1,20 @@
-using Product.Service.BusinessLogicLayer.Entities;
+using Product.Service.DataAccessLayer.Entities;
 
-namespace Product.Service.BusinessLogicLayer.Repositories;
+namespace Product.Service.BusinessLogicLayer.Services;
 
 public interface IProductService
 {
-    public Task<IEnumerable<ProductModel>> GetAllProducts();
+    public Task<IEnumerable<ProductEntity>> GetAllProductsAsync();
 
-    public Task<ProductModel> GetProductById(string id);
+    public Task<ProductEntity> GetProductByIdAsync(string id);
 
-    public Task<ProductModel> AddProduct(ProductModel productModel);
+    public Task<ProductEntity> AddProductAsync(ProductEntity productEntity);
 
-    public Task DeleteProduct(ProductModel productModel);
+    public Task DeleteProductAsync(string id);
 
-    public Task UpdateProduct(ProductModel UpdatedproductModel);
+    public Task UpdateProductAsync(ProductEntity productEntity);
+
+    public Task SoftDeleteProductAsync(string id);
+
+    public Task RestoreProductAsync(string id);
 }

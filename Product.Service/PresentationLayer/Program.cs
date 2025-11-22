@@ -1,7 +1,13 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.OpenApi.Models;
+using Product.Service.BusinessLogicLayer;
 
 var builder = WebApplication.CreateBuilder(args);
+
+string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "";
+builder.Services.AddDataAccessLayer(connectionString);
+builder.Services.AddBusinessLogicLayer();
+builder.Services.AddPresentationLayer();
 
 builder.Services.AddControllers();
 
