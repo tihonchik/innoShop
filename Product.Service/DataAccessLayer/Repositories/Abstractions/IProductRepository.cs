@@ -4,11 +4,11 @@ namespace Product.Service.DataAccessLayer.Repositories;
 
 public interface IProductRepository
 {
-    public Task<IEnumerable<ProductEntity>> GetAllProductsAsync();
+    public Task<IEnumerable<ProductEntity>> GetAllProductsAsync(string userId);
 
-    public Task<ProductEntity?> GetProductByIdAsync(string id);
+    public Task<ProductEntity?> GetProductByIdAsync(string id, string userId);
 
-    public Task<ProductEntity?> GetProductByIdIgnoreQueryFiltersAsync(string id);
+    public Task<ProductEntity?> GetProductByIdIgnoreQueryFiltersAsync(string id, string userId);
 
     public Task<ProductEntity> AddProductAsync(ProductEntity product);
 

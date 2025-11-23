@@ -11,25 +11,25 @@ public class ProductService(IProductRepository _repository) : IProductService
         return productEntity;
     }
 
-    public async Task DeleteProductAsync(string id)
+    public async Task DeleteProductAsync(string id, string userId)
     {
-        ProductEntity productEntity = await GetProductByIdAsync(id);
+        ProductEntity productEntity = await GetProductByIdAsync(id, userId);
         await _repository.DeleteProductAsync(productEntity);
     }
 
-    public async Task<IEnumerable<ProductEntity>> GetAllProductsAsync()
+    public async Task<IEnumerable<ProductEntity>> GetAllProductsAsync(string userId)
     {
-        return await _repository.GetAllProductsAsync();
+        return await _repository.GetAllProductsAsync(userId);
     }
 
-    public async Task<ProductEntity> GetProductByIdAsync(string id)
+    public async Task<ProductEntity> GetProductByIdAsync(string id, string userId)
     {
-        return await _repository.GetProductByIdAsync(id) ?? throw new KeyNotFoundException();
+        return await _repository.GetProductByIdAsync(id, userId) ?? throw new KeyNotFoundException();
     }
 
-    public async Task RestoreProductAsync(string id)
+    public async Task RestoreProductAsync(string id, string userId)
     {
-        ProductEntity existingProductEntity = await _repository.GetProductByIdIgnoreQueryFiltersAsync(id) ?? throw new KeyNotFoundException();
+        ProductEntity existingProductEntity = await _repository.GetProductByIdIgnoreQueryFiltersAsync(id, userId) ?? throw new KeyNotFoundException();
         if (!existingProductEntity.SoftDelete) throw new ArgumentException();
 
         ProductEntity updatedProductEntity = existingProductEntity.Clone();
@@ -38,9 +38,9 @@ public class ProductService(IProductRepository _repository) : IProductService
 
     }
 
-    public async Task SoftDeleteProductAsync(string id)
+    public async Task SoftDeleteProductAsync(string id, string userId)
     {
-        ProductEntity existingProductEntity = await _repository.GetProductByIdIgnoreQueryFiltersAsync(id) ?? throw new KeyNotFoundException();
+        ProductEntity existingProductEntity = await _repository.GetProductByIdIgnoreQueryFiltersAsync(id, userId) ?? throw new KeyNotFoundException();
         if (existingProductEntity.SoftDelete) throw new ArgumentException();
 
         ProductEntity updatedProductEntity = existingProductEntity.Clone();
@@ -48,9 +48,9 @@ public class ProductService(IProductRepository _repository) : IProductService
         await _repository.UpdateProductAsync(updatedProductEntity, existingProductEntity);
     }
 
-    public async Task UpdateProductAsync(ProductEntity updatedproductEntity)
+    public async Task UpdateProductAsync(ProductEntity updatedproductEntity, string userId)
     {
-        ProductEntity existingProductEntityawait = await GetProductByIdAsync(updatedproductEntity.Id);
+        ProductEntity existingProductEntityawait = await GetProductByIdAsync(updatedproductEntity.Id, userId);
         await _repository.UpdateProductAsync(updatedproductEntity, existingProductEntityawait);
     }
 }

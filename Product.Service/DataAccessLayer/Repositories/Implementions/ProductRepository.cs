@@ -19,19 +19,19 @@ public class ProductRepository(ApplicationDbContext _context) : IProductReposito
         await _context.SaveChangesAsync();
     }
 
-    public async Task<IEnumerable<ProductEntity>> GetAllProductsAsync()
+    public async Task<IEnumerable<ProductEntity>> GetAllProductsAsync(string userId)
     {
-        return await _context.Products.ToArrayAsync();
+        return await _context.Products.Where(x => x.UserId == userId).ToArrayAsync();
     }
 
-    public async Task<ProductEntity?> GetProductByIdAsync(string id)
+    public async Task<ProductEntity?> GetProductByIdAsync(string id, string userId)
     {
-        return await _context.Products.FirstOrDefaultAsync(x => x.Id == id);
+        return await _context.Products.FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
     }
 
-    public async Task<ProductEntity?> GetProductByIdIgnoreQueryFiltersAsync(string id)
+    public async Task<ProductEntity?> GetProductByIdIgnoreQueryFiltersAsync(string id, string userId)
     {
-        return await _context.Products.IgnoreQueryFilters().FirstOrDefaultAsync(x => x.Id == id);
+        return await _context.Products.IgnoreQueryFilters().FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
     }
 
     public async Task UpdateProductAsync(ProductEntity updatedproduct, ProductEntity existingProduct)

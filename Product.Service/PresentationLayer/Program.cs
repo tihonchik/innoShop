@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "";
 builder.Services.AddDataAccessLayer(connectionString);
 builder.Services.AddBusinessLogicLayer();
-builder.Services.AddPresentationLayer();
+builder.Services.AddPresentationLayer(builder.Configuration);
 
 builder.Services.AddControllers();
 
@@ -45,8 +45,11 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.AddPresentationLayer();
+
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

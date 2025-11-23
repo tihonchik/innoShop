@@ -82,7 +82,7 @@ public class AuthService(UserManager<UserEntity> _userManager, IJwtService _jwtS
     {
         IList<string> roles = await _userManager.GetRolesAsync(userEntity);
 
-        List<Claim> claims = [new Claim(ClaimsIdentity.DefaultNameClaimType, userEntity.UserName!)];
+        List<Claim> claims = [new Claim(ClaimTypes.NameIdentifier, userEntity.Id)];
         foreach (string role in roles)
         {
             claims.Add(new Claim(ClaimsIdentity.DefaultRoleClaimType, role));

@@ -1,0 +1,10 @@
+# Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
+
+services:
+  presentationlayer:
+    image: presentationlayer
+    build:
+      context: .
+      dockerfile: PresentationLayer/Dockerfile
+    ports:
+      - 8082:8082

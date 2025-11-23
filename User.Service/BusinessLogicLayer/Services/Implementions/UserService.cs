@@ -1,6 +1,7 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using User.Service.BusinessLogicLayer.Options;
 using User.Service.DataAccessLayer.Entities;
 
 namespace User.Service.BusinessLogicLayer.Services;
@@ -56,7 +57,9 @@ public class UserService(UserManager<UserEntity> _userManager) : IUserService
     public async Task<IdentityResult> SoftDeleteUserAsync(string id)
     {
         UserEntity userEntity = await GetUserByIdWithOutGlobalFilterAsync(id);
+        IList<string> roles = await _userManager.GetRolesAsync(userEntity);
 
+        if (roles.Contains(Roles.Admin)) throw new ArgumentException();
         if (userEntity.SoftDelete) throw new ArgumentException();
 
         userEntity.SoftDelete = true;
