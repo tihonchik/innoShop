@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.Identity;
-using User.Service.DataAccessLayer.Entities;
+using DataAccessLayer.Entities;
+using BusinessLogicLayer.Services.Abstractions;
 
-namespace User.Service.BusinessLogicLayer.Services;
+namespace BusinessLogicLayer.Services.Implementions;
 
 public class RoleService(UserManager<UserEntity> _userManager) : IRoleService
 {

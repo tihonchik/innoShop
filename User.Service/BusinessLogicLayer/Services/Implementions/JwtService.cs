@@ -1,12 +1,13 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using BusinessLogicLayer.Services.Abstractions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using User.Service.BusinessLogicLayer.Options;
+using BusinessLogicLayer.Options;
 
-namespace User.Service.BusinessLogicLayer.Services;
+namespace BusinessLogicLayer.Services.Implementions;
 
 public class JwtService(IOptions<JwtOptions> options) : IJwtService
 {

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace User.Service.PresentationLayer.Attributes;
+namespace PresentationLayer.Attributes;
 
 public class AllowAnonymousOnly : Attribute, IAuthorizationFilter
 {

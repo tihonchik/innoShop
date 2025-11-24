@@ -1,9 +1,10 @@
 using AutoMapper;
-using User.Service.DataAccessLayer.Entities;
-using User.Service.PresentationLayer.Dtos;
+using DataAccessLayer.Entities;
+using PresentationLayer.Dtos;
+using PresentationLayer.Dtos.Auth;
 
 
-namespace User.Service.PresentationLayer;
+namespace PresentationLayer.MappingProfile;
 
 public class MappingProfile : Profile
 {

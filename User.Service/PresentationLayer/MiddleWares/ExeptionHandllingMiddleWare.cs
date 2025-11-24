@@ -1,11 +1,9 @@
 using System.Net;
-using System.Net.Mail;
 using Microsoft.EntityFrameworkCore;
-using User.Service.PresentationLayer.Dtos;
 
-namespace User.Service.PresentationLayer.MiddleWares;
+namespace PresentationLayer.MiddleWares;
 
-public class ExeptionHandllingMiddleWare(RequestDelegate _next, ILogger<ExeptionHandllingMiddleWare> _logger)
+public class ExeptionHandllingMiddleWare(RequestDelegate _next)
 {
 
     public async Task InvokeAsync(HttpContext httpContext)
@@ -16,37 +14,18 @@ public class ExeptionHandllingMiddleWare(RequestDelegate _next, ILogger<Exeption
         }
         catch (Exception ex)
         {
-            (HttpStatusCode statusCode, string message) = ex switch
+            HttpStatusCode statusCode = ex switch
             {
-                KeyNotFoundException => (HttpStatusCode.NotFound, "Resource not found"),
-                DbUpdateException => (HttpStatusCode.BadRequest, "The specified entity does not exist"),
-                ArgumentException => (HttpStatusCode.BadRequest, "Bad argument"),
-                UnauthorizedAccessException => (HttpStatusCode.Unauthorized, "Unauthorized"),
-                _ => (HttpStatusCode.InternalServerError, "Internal Server Error")
+                KeyNotFoundException => HttpStatusCode.NotFound,
+                DbUpdateException => HttpStatusCode.BadRequest,
+                ArgumentException => HttpStatusCode.BadRequest,
+                UnauthorizedAccessException => HttpStatusCode.Unauthorized,
+                _ => HttpStatusCode.InternalServerError,
 
             };
 
-            await HandleExeptionAsync(httpContext, statusCode, ex.Message, message);
-
+            httpContext.Response.StatusCode = (int)statusCode;
         }
-    }
-
-    public async Task HandleExeptionAsync(HttpContext httpContext, HttpStatusCode statusCode, string exMessage, string message)
-    {
-        _logger.LogError(exMessage);
-
-        HttpResponse response = httpContext.Response;
-
-        response.StatusCode = (int)statusCode;
-        response.ContentType = "application/json";
-
-        ErrorDto errorDto = new ErrorDto
-        {
-            Message = message,
-            StatusCode = statusCode
-        };
-
-        await response.WriteAsJsonAsync(errorDto);
     }
 
 }

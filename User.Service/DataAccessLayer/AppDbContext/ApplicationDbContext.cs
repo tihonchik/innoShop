@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using User.Service.DataAccessLayer.Entities;
+using DataAccessLayer.Entities;
 
-namespace User.Service.DataAccessLayer;
+namespace DataAccessLayer.AppDbContext;
 
 public class ApplicationDbContext(DbContextOptions options) : IdentityDbContext<UserEntity>(options)
 {

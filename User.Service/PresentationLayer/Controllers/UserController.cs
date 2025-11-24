@@ -1,14 +1,13 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using User.Service.BusinessLogicLayer.Services;
-using User.Service.PresentationLayer.Dtos;
 using Microsoft.AspNetCore.Identity;
-using User.Service.DataAccessLayer.Entities;
-using Microsoft.EntityFrameworkCore;
-using User.Service.BusinessLogicLayer.Options;
+using BusinessLogicLayer.Services.Abstractions;
+using BusinessLogicLayer.Options;
+using PresentationLayer.Dtos;
+using DataAccessLayer.Entities;
 
-namespace User.Service.PresentationLayer.Controllers;
+namespace PresentationLayer.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

@@ -26,8 +26,9 @@ public class ExeptionHandllingMiddleWare(RequestDelegate _next, ILogger<Exeption
 
             };
 
-            await HandleExeptionAsync(httpContext, statusCode, ex.Message, message);
+            httpContext.Response.StatusCode = statusCode;
 
+            await HandleExeptionAsync(httpContext, statusCode, ex.Message, message);
         }
     }
 
@@ -46,7 +47,7 @@ public class ExeptionHandllingMiddleWare(RequestDelegate _next, ILogger<Exeption
             StatusCode = statusCode
         };
 
-        await response.WriteAsJsonAsync(errorDto);
+        await response.s
     }
 
 }

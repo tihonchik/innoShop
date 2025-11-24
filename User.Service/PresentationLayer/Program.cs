@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using User.Service.BusinessLogicLayer;
-using User.Service.DataAccessLayer;
 using User.Service.PresentationLayer;
 using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Identity;
-using User.Service.BusinessLogicLayer.Options;
+using DataAccessLayer;
+using BusinessLogicLayer;
+using BusinessLogicLayer.Options;
 
 var builder = WebApplication.CreateBuilder(args);
 

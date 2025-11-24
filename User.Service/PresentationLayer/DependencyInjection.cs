@@ -1,13 +1,15 @@
 using System.Text;
+using BusinessLogicLayer.Options;
+using BusinessLogicLayer.Services.Abstractions;
+using BusinessLogicLayer.Services.Implementions;
+using DataAccessLayer.AppDbContext;
+using DataAccessLayer.Entities;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
-using User.Service.BusinessLogicLayer.Options;
-using User.Service.BusinessLogicLayer.Services;
-using User.Service.DataAccessLayer;
-using User.Service.DataAccessLayer.Entities;
-using User.Service.PresentationLayer.MiddleWares;
+using PresentationLayer.MappingProfile;
+using PresentationLayer.MiddleWares;
 
 namespace User.Service.PresentationLayer;
 
@@ -51,7 +53,7 @@ public static class DependencyInjection
     public static WebApplication AddPresentationLayer(this WebApplication app)
     {
 
-        // app.UseMiddleware<ExeptionHandllingMiddleWare>();
+        app.UseMiddleware<ExeptionHandllingMiddleWare>();
 
         app.UseAuthentication();
         app.UseAuthorization();

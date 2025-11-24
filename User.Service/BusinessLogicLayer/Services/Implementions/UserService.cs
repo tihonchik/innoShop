@@ -1,10 +1,10 @@
-using AutoMapper;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using User.Service.BusinessLogicLayer.Options;
-using User.Service.DataAccessLayer.Entities;
+using BusinessLogicLayer.Options;
+using DataAccessLayer.Entities;
+using BusinessLogicLayer.Services.Abstractions;
 
-namespace User.Service.BusinessLogicLayer.Services;
+namespace BusinessLogicLayer.Services.Implementions;
 
 public class UserService(UserManager<UserEntity> _userManager) : IUserService
 {

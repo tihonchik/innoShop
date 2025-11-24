@@ -1,4 +1,4 @@
-namespace User.Service.BusinessLogicLayer.Services;
+namespace BusinessLogicLayer.Services.Abstractions;
 
 public interface IEmailSenderService
 {

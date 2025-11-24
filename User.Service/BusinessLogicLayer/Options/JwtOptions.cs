@@ -1,4 +1,4 @@
-namespace User.Service.BusinessLogicLayer.Options;
+namespace BusinessLogicLayer.Options;
 
 public class JwtOptions
 {

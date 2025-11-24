@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace User.Service.PresentationLayer.Dtos;
+namespace PresentationLayer.Dtos;
 
 public class UserCreatingDto()
 {

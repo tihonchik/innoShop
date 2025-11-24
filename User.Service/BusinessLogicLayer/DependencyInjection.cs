@@ -1,9 +1,8 @@
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using User.Service.BusinessLogicLayer.Options;
-using User.Service.BusinessLogicLayer.Services;
+using BusinessLogicLayer.Services.Abstractions;
+using BusinessLogicLayer.Services.Implementions;
 
-namespace User.Service.BusinessLogicLayer;
+namespace BusinessLogicLayer;
 
 public static class DependencyInjection
 {

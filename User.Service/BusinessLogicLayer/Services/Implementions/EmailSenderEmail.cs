@@ -1,7 +1,8 @@
+using BusinessLogicLayer.Services.Abstractions;
 using MailKit.Net.Smtp;
 using MimeKit;
 
-namespace User.Service.BusinessLogicLayer.Services;
+namespace BusinessLogicLayer.Services.Implementions;
 
 public class EmailSenderEmail : IEmailSenderService
 {

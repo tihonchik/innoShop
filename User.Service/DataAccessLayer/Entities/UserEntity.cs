@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace User.Service.DataAccessLayer.Entities;
+namespace DataAccessLayer.Entities;
 
 public class UserEntity : IdentityUser
 {

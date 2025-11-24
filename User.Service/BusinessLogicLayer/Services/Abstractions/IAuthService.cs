@@ -1,8 +1,7 @@
-using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
-using User.Service.DataAccessLayer.Entities;
+using DataAccessLayer.Entities;
 
-namespace User.Service.BusinessLogicLayer.Services;
+namespace BusinessLogicLayer.Services.Abstractions;
 
 public interface IAuthService
 {

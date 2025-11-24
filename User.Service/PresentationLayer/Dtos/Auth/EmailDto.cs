@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace User.Service.PresentationLayer.Dtos;
+namespace PresentationLayer.Dtos.Auth;
 
 public class EmailDto
 {

@@ -1,10 +1,10 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
-using Org.BouncyCastle.Asn1.Crmf;
-using User.Service.BusinessLogicLayer.Options;
-using User.Service.DataAccessLayer.Entities;
+using BusinessLogicLayer.Options;
+using DataAccessLayer.Entities;
+using BusinessLogicLayer.Services.Abstractions;
 
-namespace User.Service.BusinessLogicLayer.Services;
+namespace BusinessLogicLayer.Services.Implementions;
 
 public class AuthService(UserManager<UserEntity> _userManager, IJwtService _jwtService, IUserService _userService) : IAuthService
 {

@@ -1,7 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
+using DataAccessLayer.AppDbContext;
 
-namespace User.Service.DataAccessLayer;
+namespace DataAccessLayer;
 
 public static class DependencyInjection
 {

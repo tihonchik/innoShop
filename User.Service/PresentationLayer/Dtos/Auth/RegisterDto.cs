@@ -1,3 +1,3 @@
-namespace User.Service.PresentationLayer.Dtos;
+namespace PresentationLayer.Dtos.Auth;
 
 public class RegisterDto : LoginDto;
