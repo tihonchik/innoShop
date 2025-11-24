@@ -42,8 +42,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
         productEntity.UserId = userId;
         productEntity = await _productService.AddProductAsync(productEntity);
         ProductCreatedDto productCreatedDto = _mapper.Map<ProductCreatedDto>(productEntity);
-        // return Created(nameof(GetProductById) + $"/{productEntity.Id}", productEntity);
-        return Ok(productEntity);
+        return Created(nameof(GetProductById) + $"/{productCreatedDto.Id}", productCreatedDto);
     }
 
     [HttpDelete("{id}")]
@@ -65,21 +64,19 @@ public class ProductController(IProductService _productService, IMapper _mapper)
         return Ok();
     }
 
-    [HttpDelete("softDelete/{id}")]
+    [HttpDelete("softDelete/{userId}")]
     [Authorize]
-    public async Task<ActionResult> SoftDeleteProductAsync(string id)
+    public async Task<ActionResult> SoftDeleteAllProductsAsync(string userId)
     {
-        string userId = GetUserId();
-        await _productService.SoftDeleteProductAsync(id, userId);
+        await _productService.SoftDeleteAllProductsAsync(userId);
         return Ok();
     }
 
-    [HttpPatch("restore/{id}")]
+    [HttpPatch("restore/{userId}")]
     [Authorize]
-    public async Task<ActionResult> RestoreProductAsync(string id)
+    public async Task<ActionResult> RestoreAllProductsAsync(string userId)
     {
-        string userId = GetUserId();
-        await _productService.RestoreProductAsync(id, userId);
+        await _productService.RestoreAllProductsAsync(userId);
         return Ok();
     }
 

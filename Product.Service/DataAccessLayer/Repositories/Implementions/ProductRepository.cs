@@ -29,9 +29,9 @@ public class ProductRepository(ApplicationDbContext _context) : IProductReposito
         return await _context.Products.FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
     }
 
-    public async Task<ProductEntity?> GetProductByIdIgnoreQueryFiltersAsync(string id, string userId)
+    public async Task<IEnumerable<ProductEntity>> GetProductsByUserIdIgnoreQueryFiltersAsync(string userId)
     {
-        return await _context.Products.IgnoreQueryFilters().FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+        return await _context.Products.IgnoreQueryFilters().Where(x => x.UserId == userId).ToListAsync();
     }
 
     public async Task UpdateProductAsync(ProductEntity updatedproduct, ProductEntity existingProduct)

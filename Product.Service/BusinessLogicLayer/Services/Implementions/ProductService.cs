@@ -27,25 +27,31 @@ public class ProductService(IProductRepository _repository) : IProductService
         return await _repository.GetProductByIdAsync(id, userId) ?? throw new KeyNotFoundException();
     }
 
-    public async Task RestoreProductAsync(string id, string userId)
+    public async Task RestoreAllProductsAsync(string userId)
     {
-        ProductEntity existingProductEntity = await _repository.GetProductByIdIgnoreQueryFiltersAsync(id, userId) ?? throw new KeyNotFoundException();
-        if (!existingProductEntity.SoftDelete) throw new ArgumentException();
+        IEnumerable<ProductEntity> existingProductsEntity = await _repository.GetProductsByUserIdIgnoreQueryFiltersAsync(userId);
+        foreach (ProductEntity existingProductEntity in existingProductsEntity)
+        {
+            if (!existingProductEntity.SoftDelete) throw new ArgumentException();
 
-        ProductEntity updatedProductEntity = existingProductEntity.Clone();
-        updatedProductEntity.SoftDelete = false;
-        await _repository.UpdateProductAsync(updatedProductEntity, existingProductEntity);
-
+            ProductEntity updatedProductEntity = existingProductEntity.Clone();
+            updatedProductEntity.SoftDelete = false;
+            await _repository.UpdateProductAsync(updatedProductEntity, existingProductEntity);
+        }
     }
 
-    public async Task SoftDeleteProductAsync(string id, string userId)
+    public async Task SoftDeleteAllProductsAsync(string userId)
     {
-        ProductEntity existingProductEntity = await _repository.GetProductByIdIgnoreQueryFiltersAsync(id, userId) ?? throw new KeyNotFoundException();
-        if (existingProductEntity.SoftDelete) throw new ArgumentException();
+        IEnumerable<ProductEntity> existingProductsEntity = await _repository.GetProductsByUserIdIgnoreQueryFiltersAsync(userId);
 
-        ProductEntity updatedProductEntity = existingProductEntity.Clone();
-        updatedProductEntity.SoftDelete = true;
-        await _repository.UpdateProductAsync(updatedProductEntity, existingProductEntity);
+        foreach (ProductEntity existingProductEntity in existingProductsEntity)
+        {
+            if (existingProductEntity.SoftDelete) throw new ArgumentException();
+
+            ProductEntity updatedProductEntity = existingProductEntity.Clone();
+            updatedProductEntity.SoftDelete = true;
+            await _repository.UpdateProductAsync(updatedProductEntity, existingProductEntity);
+        }
     }
 
     public async Task UpdateProductAsync(ProductEntity updatedproductEntity, string userId)

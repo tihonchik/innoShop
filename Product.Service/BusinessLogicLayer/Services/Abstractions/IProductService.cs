@@ -14,7 +14,7 @@ public interface IProductService
 
     public Task UpdateProductAsync(ProductEntity productEntity, string userId);
 
-    public Task SoftDeleteProductAsync(string id, string userId);
+    public Task SoftDeleteAllProductsAsync(string userId);
 
-    public Task RestoreProductAsync(string id, string userId);
+    public Task RestoreAllProductsAsync(string userId);
 }

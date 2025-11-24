@@ -8,7 +8,7 @@ public interface IProductRepository
 
     public Task<ProductEntity?> GetProductByIdAsync(string id, string userId);
 
-    public Task<ProductEntity?> GetProductByIdIgnoreQueryFiltersAsync(string id, string userId);
+    public Task<IEnumerable<ProductEntity>> GetProductsByUserIdIgnoreQueryFiltersAsync(string userId);
 
     public Task<ProductEntity> AddProductAsync(ProductEntity product);
 
