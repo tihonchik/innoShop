@@ -10,11 +10,11 @@ using Product.Service.PresentationLayer.Dtos;
 namespace Product.Service.PresentationLayer.Controllers;
 
 [ApiController]
-[Authorize(Roles = Roles.User)]
 [Route("api/[controller]")]
 public class ProductController(IProductService _productService, IMapper _mapper) : ControllerBase
 {
     [HttpGet]
+    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> GetAllProducts()
     {
         string userId = GetUserId();
@@ -24,6 +24,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpGet("{id}")]
+    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> GetProductById([FromRoute] string id)
     {
         string userId = GetUserId();
@@ -33,6 +34,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> AddProduct([FromBody] ProductCreatingDto productCreatingDto)
     {
         ProductEntity productEntity = _mapper.Map<ProductEntity>(productCreatingDto);
@@ -45,6 +47,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> DeleteProductAsync(string id)
     {
         string userId = GetUserId();
@@ -53,6 +56,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpPut]
+    [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> UpdateProductAsync([FromBody] ProductCreatedDto productCreatedDto)
     {
         string userId = GetUserId();
@@ -62,6 +66,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpDelete("softDelete/{id}")]
+    [Authorize]
     public async Task<ActionResult> SoftDeleteProductAsync(string id)
     {
         string userId = GetUserId();
@@ -70,6 +75,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpPatch("restore/{id}")]
+    [Authorize]
     public async Task<ActionResult> RestoreProductAsync(string id)
     {
         string userId = GetUserId();

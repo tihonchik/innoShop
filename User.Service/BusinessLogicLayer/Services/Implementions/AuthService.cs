@@ -36,12 +36,13 @@ public class AuthService(UserManager<UserEntity> _userManager, IJwtService _jwtS
         userEntity.UserName = userEntity.Email;
 
         IdentityResult result = await _userManager.CreateAsync(userEntity, password);
+        if (!result.Succeeded) return result;
 
         IdentityResult resultRole = await _userManager.AddToRoleAsync(userEntity, Roles.User);
         if (!resultRole.Succeeded)
         {
             await _userManager.DeleteAsync(userEntity);
-            throw new ArgumentException();
+            return resultRole;
         }
 
         return result;

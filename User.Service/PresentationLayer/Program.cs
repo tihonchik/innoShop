@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
 using User.Service.BusinessLogicLayer;
 using User.Service.DataAccessLayer;
 using User.Service.PresentationLayer;
 using Microsoft.OpenApi.Models;
+using Microsoft.AspNetCore.Identity;
 using User.Service.BusinessLogicLayer.Options;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -44,21 +44,21 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
+app.UseSwagger();
+app.UseSwaggerUI();
+
+using IServiceScope scope = app.Services.CreateScope();
+
+RoleManager<IdentityRole> roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+
+List<string> roles = [Roles.Admin, Roles.User];
+
+foreach (string role in roles)
+{
+    if (!await roleManager.RoleExistsAsync(role)) await roleManager.CreateAsync(new IdentityRole(role));
+}
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-
-    using IServiceScope scope = app.Services.CreateScope();
-
-    RoleManager<IdentityRole> roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-
-    List<string> roles = [Roles.Admin, Roles.User];
-
-    foreach (string role in roles)
-    {
-        if (!await roleManager.RoleExistsAsync(role)) await roleManager.CreateAsync(new IdentityRole(role));
-    }
 
 }
 

@@ -51,7 +51,7 @@ public static class DependencyInjection
     public static WebApplication AddPresentationLayer(this WebApplication app)
     {
 
-        app.UseMiddleware<ExeptionHandllingMiddleWare>();
+        // app.UseMiddleware<ExeptionHandllingMiddleWare>();
 
         app.UseAuthentication();
         app.UseAuthorization();
