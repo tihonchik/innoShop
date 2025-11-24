@@ -1,8 +1,8 @@
 using AutoMapper;
-using Product.Service.DataAccessLayer.Entities;
-using Product.Service.PresentationLayer.Dtos;
+using DataAccessLayer.Entities;
+using PresentationLayer.Dtos;
 
-namespace Product.Service.PresentationLayer.MappingProfiles;
+namespace PresentationLayer.MappingProfiles;
 
 public class MappingProfile : Profile
 {

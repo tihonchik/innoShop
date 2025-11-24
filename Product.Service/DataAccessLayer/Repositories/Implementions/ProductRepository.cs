@@ -1,8 +1,9 @@
-using Microsoft.AspNetCore.Identity;
+using DataAccessLayer.AppDbContext;
+using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.Abstractions;
 using Microsoft.EntityFrameworkCore;
-using Product.Service.DataAccessLayer.Entities;
 
-namespace Product.Service.DataAccessLayer.Repositories;
+namespace DataAccessLayer.Repositories.Implementions;
 
 public class ProductRepository(ApplicationDbContext _context) : IProductRepository
 {

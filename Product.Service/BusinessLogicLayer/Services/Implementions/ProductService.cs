@@ -1,7 +1,8 @@
-using Product.Service.DataAccessLayer.Entities;
-using Product.Service.DataAccessLayer.Repositories;
+using BusinessLogicLayer.Services.Abstractions;
+using DataAccessLayer.Entities;
+using DataAccessLayer.Repositories.Abstractions;
 
-namespace Product.Service.BusinessLogicLayer.Services;
+namespace BusinessLogicLayer.Services.Implementions;
 
 public class ProductService(IProductRepository _repository) : IProductService
 {

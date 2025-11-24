@@ -1,11 +1,11 @@
 using System.Security.Claims;
 using AutoMapper;
+using BusinessLogicLayer.Options;
+using BusinessLogicLayer.Services.Abstractions;
+using DataAccessLayer.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Product.Service.BusinessLogicLayer.Options;
-using Product.Service.BusinessLogicLayer.Services;
-using Product.Service.DataAccessLayer.Entities;
-using Product.Service.PresentationLayer.Dtos;
+using PresentationLayer.Dtos;
 
 namespace Product.Service.PresentationLayer.Controllers;
 

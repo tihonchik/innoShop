@@ -1,13 +1,12 @@
 using System.Text;
+using BusinessLogicLayer.Options;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using Product.Service.BusinessLogicLayer.Options;
-using Product.Service.PresentationLayer.MappingProfiles;
-using Product.Service.PresentationLayer.MiddleWares;
+using PresentationLayer.MappingProfiles;
+using PresentationLayer.MiddleWares;
 
-namespace Product.Service.BusinessLogicLayer;
+namespace BusinessLogicLayer;
 
 public static class DependencyInjection
 {

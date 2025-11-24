@@ -1,6 +1,6 @@
-using Product.Service.DataAccessLayer.Entities;
+using DataAccessLayer.Entities;
 
-namespace Product.Service.BusinessLogicLayer.Services;
+namespace BusinessLogicLayer.Services.Abstractions;
 
 public interface IProductService
 {

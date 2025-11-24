@@ -1,6 +1,6 @@
-using Product.Service.DataAccessLayer.Entities;
+using DataAccessLayer.Entities;
 
-namespace Product.Service.DataAccessLayer.Repositories;
+namespace DataAccessLayer.Repositories.Abstractions;
 
 public interface IProductRepository
 {

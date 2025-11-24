@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Product.Service.DataAccessLayer.Entities;
+namespace DataAccessLayer.Entities;
 
 [Table("AspNetProducts")]
 public class ProductEntity

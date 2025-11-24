@@ -1,9 +1,10 @@
+using DataAccessLayer.AppDbContext;
+using DataAccessLayer.Repositories.Abstractions;
+using DataAccessLayer.Repositories.Implementions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Product.Service.DataAccessLayer;
-using Product.Service.DataAccessLayer.Repositories;
 
-namespace Product.Service.BusinessLogicLayer;
+namespace DataAccessLayer;
 
 public static class DependencyInjection
 {

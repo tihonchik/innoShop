@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using Product.Service.DataAccessLayer.Entities;
+using DataAccessLayer.Entities;
 
-namespace Product.Service.DataAccessLayer;
+namespace DataAccessLayer.AppDbContext;
 
 public class ApplicationDbContext(DbContextOptions options) : DbContext(options)
 {

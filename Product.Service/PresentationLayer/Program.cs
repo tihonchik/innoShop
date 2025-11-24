@@ -1,7 +1,8 @@
+using BusinessLogicLayer;
+using DataAccessLayer;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.OpenApi.Models;
-using Product.Service.BusinessLogicLayer;
-using Product.Service.PresentationLayer.Protos;
+using PresentationLayer.Protos;
 
 var builder = WebApplication.CreateBuilder(args);
 

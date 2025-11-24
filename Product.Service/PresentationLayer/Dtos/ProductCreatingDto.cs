@@ -1,4 +1,4 @@
-namespace Product.Service.PresentationLayer.Dtos;
+namespace PresentationLayer.Dtos;
 
 public class ProductCreatingDto
 {
