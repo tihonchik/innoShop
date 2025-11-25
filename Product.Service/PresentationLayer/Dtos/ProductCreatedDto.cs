@@ -12,8 +12,6 @@ public class ProductCreatedDto
 
     public bool Openness { get; set; }
 
-    public string UserId { get; set; } = null!;
-
     public DateTime DateCreated { get; set; } = DateTime.Now;
 
 }

@@ -6,12 +6,13 @@ using BusinessLogicLayer.Services.Abstractions;
 using BusinessLogicLayer.Options;
 using PresentationLayer.Dtos;
 using DataAccessLayer.Entities;
+using Greet;
 
 namespace PresentationLayer.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class UserController(IMapper _mapper, IUserService _userService) : ControllerBase
+public class UserController(IMapper _mapper, IUserService _userService, Greeter.GreeterClient _client) : ControllerBase
 {
     [HttpGet]
     [Authorize(Roles = Roles.User)]
@@ -73,6 +74,13 @@ public class UserController(IMapper _mapper, IUserService _userService) : Contro
         IdentityResult result = await _userService.SoftDeleteUserAsync(id);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
+        BoolReply reply = await _client.SoftDeleteProductsByUserIdAsync(new UserIdRequest() { UserId = id });
+        if (!reply.Successed)
+        {
+            await _userService.RestoreUserAsync(id);
+            return BadRequest();
+        }
+
         return Ok();
     }
 
@@ -82,6 +90,13 @@ public class UserController(IMapper _mapper, IUserService _userService) : Contro
     {
         IdentityResult result = await _userService.RestoreUserAsync(id);
         if (!result.Succeeded) return BadRequest(result.Errors);
+
+        BoolReply reply = await _client.RestoreProductsByUserIdAsync(new UserIdRequest() { UserId = id });
+        if (!reply.Successed)
+        {
+            await _userService.SoftDeleteUserAsync(id);
+            return BadRequest();
+        }
 
         return Ok();
     }

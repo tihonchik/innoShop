@@ -33,8 +33,6 @@ public class ProductService(IProductRepository _repository) : IProductService
         IEnumerable<ProductEntity> existingProductsEntity = await _repository.GetProductsByUserIdIgnoreQueryFiltersAsync(userId);
         foreach (ProductEntity existingProductEntity in existingProductsEntity)
         {
-            if (!existingProductEntity.SoftDelete) throw new ArgumentException();
-
             ProductEntity updatedProductEntity = existingProductEntity.Clone();
             updatedProductEntity.SoftDelete = false;
             await _repository.UpdateProductAsync(updatedProductEntity, existingProductEntity);
@@ -47,8 +45,6 @@ public class ProductService(IProductRepository _repository) : IProductService
 
         foreach (ProductEntity existingProductEntity in existingProductsEntity)
         {
-            if (existingProductEntity.SoftDelete) throw new ArgumentException();
-
             ProductEntity updatedProductEntity = existingProductEntity.Clone();
             updatedProductEntity.SoftDelete = true;
             await _repository.UpdateProductAsync(updatedProductEntity, existingProductEntity);

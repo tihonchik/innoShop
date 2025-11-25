@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package greet;
+
+service Greeter {
+    rpc SoftDeleteProductsByUserId (UserIdRequest) returns (BoolReply);
+    rpc RestoreProductsByUserId (UserIdRequest) returns (BoolReply);
+}
+
+message UserIdRequest {
+    string userId = 1;
+}
+
+message BoolReply {
+    bool successed = 1;
+}

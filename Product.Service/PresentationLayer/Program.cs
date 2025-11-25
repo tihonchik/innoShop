@@ -2,11 +2,8 @@ using BusinessLogicLayer;
 using DataAccessLayer;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.OpenApi.Models;
-using PresentationLayer.Protos;
 
 var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddGrpc();
 
 string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "";
 builder.Services.AddDataAccessLayer(connectionString);
@@ -50,9 +47,8 @@ if (app.Environment.IsDevelopment())
 
 }
 
+app.AddBusinessLogicLayer();
 app.AddPresentationLayer();
-
-app.MapGrpcService<GreeterService>();
 
 app.UseHttpsRedirection();
 

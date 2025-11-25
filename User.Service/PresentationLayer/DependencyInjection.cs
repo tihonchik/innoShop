@@ -4,20 +4,26 @@ using BusinessLogicLayer.Services.Abstractions;
 using BusinessLogicLayer.Services.Implementions;
 using DataAccessLayer.AppDbContext;
 using DataAccessLayer.Entities;
+using Greet;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
-using PresentationLayer.MappingProfile;
+using PresentationLayer.MappingProfiles;
 using PresentationLayer.MiddleWares;
 
-namespace User.Service.PresentationLayer;
+namespace PresentationLayer;
 
 public static class DependencyInjection
 {
     public static IServiceCollection AddPresentationLayer(this IServiceCollection services, IConfiguration _configuration)
     {
         services.AddAutoMapper(typeof(MappingProfile));
+
+        services.AddGrpcClient<Greeter.GreeterClient>(options =>
+        {
+            options.Address = new Uri(_configuration["GrpcUrl"] ?? throw new ArgumentNullException());
+        });
 
         services.Configure<JwtOptions>(_configuration.GetSection(JwtOptions.SectionName));
         services.AddScoped<IJwtService, JwtService>();

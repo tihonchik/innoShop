@@ -4,7 +4,7 @@ using PresentationLayer.Dtos;
 using PresentationLayer.Dtos.Auth;
 
 
-namespace PresentationLayer.MappingProfile;
+namespace PresentationLayer.MappingProfiles;
 
 public class MappingProfile : Profile
 {
