@@ -77,4 +77,11 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
 
         return Ok();
     }
+
+    [HttpGet("check")]
+    [Authorize(Roles = Roles.User)]
+    public async Task<ActionResult> Check()
+    {
+        return Ok();
+    }
 }
