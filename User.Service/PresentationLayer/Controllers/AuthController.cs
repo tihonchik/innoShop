@@ -7,6 +7,7 @@ using DataAccessLayer.Entities;
 using PresentationLayer.Attributes;
 using BusinessLogicLayer.Services.Abstractions;
 using PresentationLayer.Dtos.Auth;
+using System.Security.Claims;
 
 namespace PresentationLayer.Controllers;
 
@@ -24,7 +25,7 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
         IdentityResult result = await _authService.RegisterAsync(userEntity, registerDto.Password);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        await ResendConfirmEmailLinkAsync(registerDto.Email);
+        await ResendConfirmEmailLinkAuthAsync(registerDto.Email);
 
         return Ok();
     }
@@ -49,11 +50,13 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
 
     [HttpGet("resendConfirmEmailLink")]
     [Authorize(Roles = Roles.User)]
-    public async Task<ActionResult> ResendConfirmEmailLinkAsync([FromQuery] string email)
+    public async Task<ActionResult> ResendConfirmEmailLinkAuthAsync(string? userId)
     {
-        string code = await _authService.GetCodeConfirmEmailAsync(email);
+        userId = userId is null ? GetUserId() : userId;
+        (string code, string email) = await _authService.GetCodeConfirmEmailAuthAsync(userId);
 
         string confirmLink = Url.Action("confirmEmail", "Auth", new { Email = email, Code = code }, Request.Scheme)!;
+        confirmLink = $"http://127.0.0.1:5500/confirmEmail.html?Email={email}&Code={code}";
         await _emailSender.SendEmailAsync(email, email, "Confrim email", $"Please config email. Use this link: {confirmLink}");
 
         return Ok();
@@ -69,10 +72,33 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
         return Ok();
     }
 
+    [HttpPost("forgotPasswordAuth")]
+    [Authorize(Roles = Roles.User)]
+    public async Task<ActionResult> ForgotPasswordAuthAsync()
+    {
+        string userId = GetUserId();
+        (string forgotCode, string email) = await _authService.ForgotPasswordAuthAsync(userId);
+
+        await _emailSender.SendEmailAsync(email, email, "Confrim email", $"Please use this code to reset password: {forgotCode}");
+
+        return Ok();
+    }
+
     [HttpPatch("resetPassword")]
     public async Task<ActionResult> ResetPasswordAsync([FromBody] ResetPasswordDto resetPasswordDto)
     {
         IdentityResult result = await _authService.ResetPasswordAsync(resetPasswordDto.Email, resetPasswordDto.NewPassword, resetPasswordDto.Code);
+        if (!result.Succeeded) return BadRequest(result.Errors);
+
+        return Ok();
+    }
+
+    [Authorize(Roles = Roles.User)]
+    [HttpPatch("resetPasswordAuth")]
+    public async Task<ActionResult> ResetPasswordAuthAsync([FromBody] ResetPasswordAuthDto resetPasswordAuthDto)
+    {
+        string userId = GetUserId();
+        IdentityResult result = await _authService.ResetPasswordAuthAsync(userId, resetPasswordAuthDto.NewPassword, resetPasswordAuthDto.Code);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
         return Ok();
@@ -83,5 +109,21 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
     public async Task<ActionResult> Check()
     {
         return Ok();
+    }
+
+    [HttpGet("checkEmailConfirmanion")]
+    [Authorize(Roles = Roles.User)]
+    public async Task<ActionResult> CheckEmailConfirmation()
+    {
+        string userId = GetUserId();
+        bool result = await _authService.CheckEmailConfirmation(userId);
+        if (!result) return Forbid();
+        return Ok();
+    }
+
+    private string GetUserId()
+    {
+        string userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? throw new UnauthorizedAccessException();
+        return userId;
     }
 }

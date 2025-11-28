@@ -7,10 +7,58 @@
     <link rel="stylesheet" href="styles/app.css" />
   </head>
   <body>
-    <div class="auth-container">
+    <header class="top-panel">
       <h1>Добро пожаловать</h1>
       <button id="logout-btn">Выйти</button>
-    </div>
+    </header>
+    <main class="main-content">
+      <div class="forms-grid">
+        <form class="form-panel col-span-3 nested-grid">
+          <div class="form-panel"></div>
+          <div class="form-panel"></div>
+          <div class="form-panel"></div>
+        </form>
+        <form id="forgot-password-form" class="form-panel">
+          <h2>Забыли пароль?</h2>
+          <button id="forgot-password-send-email-btn" type="button">
+            <span class="button-text">Забыл пароль</span>
+            <span class="spinner"></span>
+          </button>
+          <div id="send-email-success" class="success-message"></div>
+          <div id="send-email-errors" , class="error-message"></div>
+          <input type="text" id="code" placeholder="Введите код" required />
+          <input
+            type="password"
+            id="new-password"
+            placeholder="Введите новый пароль"
+            required
+          />
+          <input
+            type="password"
+            id="repeat-password"
+            placeholder="Повторите новый пароль"
+            required
+          />
+          <button type="submit">
+            <span class="button-text">Восстановить пароль </span>
+            <span class="spinner"></span>
+          </button>
+          <div id="forgot-password-success" class="success-message"></div>
+          <div id="forgot-password-errors" , class="error-message"></div>
+        </form>
+        <form class="form-panel">
+          <h2>Желаете подтвердить почту?</h2>
+          <button id="send-confirm-email-btn" type="button">
+            <span class="button-text">
+              Отправить письмо для подтверждения почты</span
+            >
+            <span class="spinner"></span>
+          </button>
+          <div id="confirm-email-success" class="success-message"></div>
+          <div id="confirm-email-errors" , class="error-message"></div>
+        </form>
+      </div>
+    </main>
     <script src="dist/app.js"></script>
   </body>
 </html>

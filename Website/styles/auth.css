@@ -109,8 +109,8 @@ button:hover {
 
 /* Стили для спиннера */
 .spinner {
-  width: 20px;
-  height: 20px;
+  width: 14px;
+  height: 14px;
   border: 2px solid #ffffff;
   border-top: 2px solid transparent;
   border-radius: 50%;

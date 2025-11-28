@@ -44,12 +44,20 @@ public class AuthService(UserManager<UserEntity> _userManager, IJwtService _jwtS
             await _userManager.DeleteAsync(userEntity);
             return resultRole;
         }
-
         return result;
-
     }
 
-    public async Task<string> GetCodeConfirmEmailAsync(string email)
+    public async Task<(string, string)> GetCodeConfirmEmailAuthAsync(string userId)
+    {
+        UserEntity userEntity = await _userService.GetUserByIdAsync(userId);
+        if (userEntity.EmailConfirmed) throw new ArgumentException();
+
+        string confirmCode = await _userManager.GenerateEmailConfirmationTokenAsync(userEntity);
+
+        return (confirmCode, userEntity.Email!);
+    }
+
+    public async Task<string> GetCodeConfirmEmailByEmailAsync(string email)
     {
         UserEntity userEntity = await _userService.GetUserByEmailAsync(email);
         if (userEntity.EmailConfirmed) throw new ArgumentException();
@@ -69,9 +77,29 @@ public class AuthService(UserManager<UserEntity> _userManager, IJwtService _jwtS
         return forgotCode;
     }
 
+    public async Task<(string, string)> ForgotPasswordAuthAsync(string userId)
+    {
+        UserEntity userEntity = await _userService.GetUserByIdAsync(userId);
+        if (userEntity.EmailConfirmed) throw new ArgumentException();
+
+        string forgotCode = await _userManager.GeneratePasswordResetTokenAsync(userEntity);
+
+        return (forgotCode, userEntity.Email!);
+    }
+
     public async Task<IdentityResult> ResetPasswordAsync(string email, string newPassword, string code)
     {
         UserEntity userEntity = await _userService.GetUserByEmailAsync(email);
+        if (await _userManager.CheckPasswordAsync(userEntity, newPassword)) throw new ArgumentException();
+
+        IdentityResult result = await _userManager.ResetPasswordAsync(userEntity, code, newPassword);
+
+        return result;
+    }
+
+    public async Task<IdentityResult> ResetPasswordAuthAsync(string userId, string newPassword, string code)
+    {
+        UserEntity userEntity = await _userService.GetUserByIdAsync(userId);
         if (await _userManager.CheckPasswordAsync(userEntity, newPassword)) throw new ArgumentException();
 
         IdentityResult result = await _userManager.ResetPasswordAsync(userEntity, code, newPassword);
@@ -90,5 +118,11 @@ public class AuthService(UserManager<UserEntity> _userManager, IJwtService _jwtS
         }
 
         return claims;
+    }
+
+    public async Task<bool> CheckEmailConfirmation(string userId)
+    {
+        UserEntity userEntity = await _userService.GetUserByIdAsync(userId);
+        return userEntity.EmailConfirmed;
     }
 }

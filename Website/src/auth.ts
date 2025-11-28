@@ -55,23 +55,24 @@ function validatePassword(password: string): string[] {
 
   if (password.length < 6)
     errors.push("Пароль должен быть не короче 6 символов");
+  if (!/[0-9]/.test(password))
+    errors.push("Пароль должен содержать одну цифру");
+  if (/[а-яА-Я]/.test(password)) {
+    errors.push("Пароль должен содержать только буквы латинского языка");
+    return errors;
+  }
   if (!/[A-Z]/.test(password))
     errors.push("Пароль должен содержать одну заглавную букву");
   if (!/[a-z]/.test(password))
     errors.push("Пароль должен содержать одну прописную букву");
-  if (!/[0-9]/.test(password))
-    errors.push("Пароль должен содержать одну цифру");
   if (!/[^A-Za-z0-9]/.test(password))
     errors.push("Пароль должен содержать один спец символ");
-  if (/[а-яА-Я]/.test(password))
-    errors.push("Пароль должен содержать только буквы латинского языка");
 
   return errors;
 }
 
 function showMessages(errors: string[], conteinerId: string) {
-  const container = document.getElementById(conteinerId);
-  if (!container) return;
+  const container = document.getElementById(conteinerId) as HTMLElement;
 
   if (errors.length === 0) {
     container.innerHTML = "";
