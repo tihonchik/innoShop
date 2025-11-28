@@ -7,8 +7,7 @@ body {
   padding: 0;
   min-height: 100vh;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column; /* Располагаем элементы вертикально */
 }
 
 /* Контейнер аутентификации */
@@ -28,6 +27,53 @@ body {
   margin-bottom: 30px;
   font-size: 24px;
   font-weight: bold;
+}
+
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(400px, 1fr)); /* Гибкая сетка */
+  gap: 20px; /* Отступы между ячейками */
+  width: 100%;
+  max-width: 95vw; /* Максимальная ширина для сетки */
+}
+
+/* Стили для панели формы */
+.form-panel {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.form-panel.col-span-2 {
+  grid-column: span 2;
+}
+
+.form-panel.col-span-3 {
+  grid-column: span 3;
+}
+
+.main-content {
+  flex: 1; /* Занимает всё оставшееся пространство */
+  padding: 20px 20px;
+  display: flex;
+  justify-content: center; /* Центрируем сетку форм */
+  align-items: flex-start; /* Выравнивание по верху */
+}
+
+/* Стили для верхней панели */
+.top-panel {
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between; /* Распределяем элементы по краям */
+  align-items: center;
+  flex-shrink: 0; /* Не сжимать панель */
 }
 
 /* Формы входа и регистрации */
@@ -51,6 +97,7 @@ form h2 {
 
 /* Поля ввода */
 input[type="email"],
+input[type="text"],
 input[type="password"] {
   width: 100%;
   padding: 12px;
@@ -63,6 +110,7 @@ input[type="password"] {
 }
 
 input[type="email"]:focus,
+input[type="text"]:focus,
 input[type="password"]:focus {
   outline: none;
   border-color: #4a90e2;
@@ -90,21 +138,27 @@ button:hover {
 }
 
 /* Сообщения об ошибках */
-.error-message {
+.message {
   margin-top: 10px;
   font-size: 14px;
-  color: #e74c3c;
   text-align: left;
   min-height: 20px;
 }
 
 /* Сообщения об успехе */
-.success-message {
+.message {
   margin-top: 10px;
   font-size: 14px;
-  color: #07c900;
   text-align: left;
   min-height: 20px;
+}
+
+.message.error {
+  color: #e74c3c;
+}
+
+.message.success {
+  color: #07c900;
 }
 
 /* Стили для спиннера */

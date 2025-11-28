@@ -25,14 +25,14 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
         IdentityResult result = await _authService.RegisterAsync(userEntity, registerDto.Password);
         if (!result.Succeeded) return BadRequest(result.Errors);
 
-        await ResendConfirmEmailLinkAuthAsync(registerDto.Email);
+        await ResendConfirmEmailLinkAuthAsync(userEntity.Id);
 
         return Ok();
     }
 
-    [HttpPost("login")]
+    [HttpGet("login")]
     [AllowAnonymousOnly]
-    public async Task<ActionResult> LoginAsync([FromBody] LoginDto loginDto)
+    public async Task<ActionResult> LoginAsync([FromQuery] LoginDto loginDto)
     {
         string jwt = await _authService.LoginAsync(loginDto.Email, loginDto.Password);
 
@@ -62,8 +62,8 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
         return Ok();
     }
 
-    [HttpPost("forgotPassword")]
-    public async Task<ActionResult> ForgotPasswordAsync([FromBody] ForgotPasswordDto forgotPasswordDto)
+    [HttpGet("forgotPassword")]
+    public async Task<ActionResult> ForgotPasswordAsync([FromQuery] ForgotPasswordDto forgotPasswordDto)
     {
         string forgotCode = await _authService.ForgotPasswordAsync(forgotPasswordDto.Email);
 
@@ -72,7 +72,7 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
         return Ok();
     }
 
-    [HttpPost("forgotPasswordAuth")]
+    [HttpGet("forgotPasswordAuth")]
     [Authorize(Roles = Roles.User)]
     public async Task<ActionResult> ForgotPasswordAuthAsync()
     {

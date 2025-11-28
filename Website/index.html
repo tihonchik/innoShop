@@ -7,47 +7,84 @@
     <link rel="stylesheet" href="styles/auth.css" />
   </head>
   <body>
-    <div class="auth-container">
+    <header class="top-panel">
       <h1>Войдите или зарегистрируйтесь</h1>
+    </header>
+    <main class="main-content">
+      <div class="auth-container forms-grid">
+        <!-- <h1>Войдите или зарегистрируйтесь</h1> -->
 
-      <form id="login-form">
-        <h2>Войти</h2>
-        <input type="email" id="login-email" placeholder="Email" required />
-        <input
-          type="password"
-          id="login-password"
-          placeholder="Password"
-          required
-        />
-        <button>
-          <span class="button-text">Войти</span>
-          <span class="spinner"></span>
-        </button>
-        <div id="login-errors" class="error-message"></div>
-      </form>
-      <form id="signup-form">
-        <h2>Зарегистрироваться</h2>
-        <input type="email" id="signup-email" placeholder="Email" required />
-        <input
-          type="password"
-          id="signup-password"
-          placeholder="Password"
-          required
-        />
-        <input
-          type="password"
-          id="signup-repeat-password"
-          placeholder="Repeat password"
-          required
-        />
-        <button type="submit">
-          <span class="button-text">Зарегистрироваться</span>
-          <span class="spinner"></span>
-        </button>
-        <div id="signup-success" class="success-message"></div>
-        <div id="signup-errors" class="error-message"></div>
-      </form>
-    </div>
+        <form id="login-form" class="form-panel">
+          <h2>Войти</h2>
+          <input type="email" id="login-email" placeholder="Email" required />
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Password"
+            required
+          />
+          <button>
+            <span class="button-text">Войти</span>
+            <span class="spinner"></span>
+          </button>
+          <div id="login-message" class="message"></div>
+        </form>
+        <form id="signup-form" class="form-panel">
+          <h2>Зарегистрироваться</h2>
+          <input type="email" id="signup-email" placeholder="Email" required />
+          <input
+            type="password"
+            id="signup-password"
+            placeholder="Password"
+            required
+          />
+          <input
+            type="password"
+            id="signup-repeat-password"
+            placeholder="Repeat password"
+            required
+          />
+          <button type="submit">
+            <span class="button-text">Зарегистрироваться</span>
+            <span class="spinner"></span>
+          </button>
+          <div id="signup-message" class="message"></div>
+        </form>
+        <form id="forgot-password-form" class="form-panel">
+          <h2>Забыли пароль?</h2>
+          <input
+            type="text"
+            id="forgot-password-form-email"
+            placeholder="Введите почту"
+            required
+          />
+
+          <button id="forgot-password-send-email-btn" type="button">
+            <span class="button-text">Забыл пароль</span>
+            <span class="spinner"></span>
+          </button>
+          <div id="send-email-message" class="message"></div>
+          <input type="text" id="code" placeholder="Введите код" required />
+          <input
+            type="password"
+            id="new-password"
+            placeholder="Введите новый пароль"
+            required
+          />
+          <input
+            type="password"
+            id="repeat-password"
+            placeholder="Повторите новый пароль"
+            required
+          />
+          <button type="submit">
+            <span class="button-text">Восстановить пароль </span>
+            <span class="spinner"></span>
+          </button>
+          <div id="forgot-password-message" class="message"></div>
+        </form>
+      </div>
+    </main>
     <script src="dist/auth.js"></script>
   </body>
 </html>
