@@ -13,6 +13,11 @@ interface ResetPasswordAuthRequest {
   code: string;
 }
 
+interface ConfirmEmailRequest {
+  code: string;
+  email: string;
+}
+
 interface Result {
   successed: boolean;
   error: string;

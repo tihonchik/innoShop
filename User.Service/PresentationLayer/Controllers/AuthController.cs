@@ -39,8 +39,8 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
         return Ok(jwt);
     }
 
-    [HttpGet("confirmEmail")]
-    public async Task<ActionResult> ConfirmEmailAsync([FromQuery] ConfirmEmailDto confirmEmailDto)
+    [HttpPatch("confirmEmail")]
+    public async Task<ActionResult> ConfirmEmailAsync([FromBody] ConfirmEmailDto confirmEmailDto)
     {
         IdentityResult result = await _authService.ConfirmEmailAsync(confirmEmailDto.Email, confirmEmailDto.Code);
         if (!result.Succeeded) return BadRequest(result.Errors);
@@ -55,8 +55,11 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
         userId = userId is null ? GetUserId() : userId;
         (string code, string email) = await _authService.GetCodeConfirmEmailAuthAsync(userId);
 
+        string codeCoded = Uri.EscapeDataString(code);
+        string emailCoded = Uri.EscapeDataString(email);
+
         string confirmLink = Url.Action("confirmEmail", "Auth", new { Email = email, Code = code }, Request.Scheme)!;
-        confirmLink = $"http://127.0.0.1:5500/confirmEmail.html?Email={email}&Code={code}";
+        confirmLink = $"http://127.0.0.1:5500/confirmEmail.html?Email={emailCoded}&Code={codeCoded}";
         await _emailSender.SendEmailAsync(email, email, "Confrim email", $"Please config email. Use this link: {confirmLink}");
 
         return Ok();
@@ -117,7 +120,7 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
     {
         string userId = GetUserId();
         bool result = await _authService.CheckEmailConfirmation(userId);
-        if (!result) return Forbid();
+        if (result) return Forbid();
         return Ok();
     }
 

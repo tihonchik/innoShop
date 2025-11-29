@@ -29,8 +29,11 @@ async function checkAuth(authToken: string): Promise<boolean> {
   }
 }
 
-function showMessages(errors: string[], conteinerId: string) {
+function showMessages(errors: string[], conteinerId: string, type?: string) {
   const container = document.getElementById(conteinerId) as HTMLElement;
+  if (type) {
+    container.classList.add(type);
+  }
 
   if (errors.length === 0) {
     container.innerHTML = "";
@@ -80,7 +83,6 @@ async function AddForgotPasswordSendEmailBtn() {
     forgotPasswordSendEmailBtn.classList.add("loading");
 
     const res = await fetch(`${API_BASE}/auth/forgotpasswordauth`, {
-      method: "POST",
       headers: {
         Authorization: `Bearer ${authToken}`,
       },
@@ -90,10 +92,10 @@ async function AddForgotPasswordSendEmailBtn() {
     forgotPasswordSendEmailBtn.classList.remove("loading");
 
     if (!res.ok) {
-      showMessages(["Ошибка отправления email"], "send-email-errors");
+      showMessages(["Ошибка отправления email"], "send-email-message", "error");
       return;
     }
-    showMessages(["Email отправлен"], "send-email-success");
+    showMessages(["Email отправлен"], "send-email-message", "success");
   });
 }
 
@@ -115,17 +117,16 @@ async function AddEventForgotPasswordForm() {
       document.getElementById("repeat-password") as HTMLInputElement
     ).value;
 
-    showMessages([], "forgot-password-errors");
-    showMessages([], "forgot-password-success");
+    showMessages([], "forgot-password-message");
 
     if (password != repeatPassword) {
-      showMessages(["Пароли не совпадают"], "forgot-password-errors");
+      showMessages(["Пароли не совпадают"], "forgot-password-message", "error");
       return;
     }
 
     const errors: string[] = validatePassword(password);
     if (errors.length > 0) {
-      showMessages(errors, "forgot-password-errors");
+      showMessages(errors, "forgot-password-message", "error");
       return;
     }
 
@@ -153,7 +154,11 @@ async function AddEventForgotPasswordForm() {
     button.classList.remove("loading");
 
     if (!res.ok) {
-      showMessages(["Ошибка изменения пароля"], "forgot-password-errors");
+      showMessages(
+        ["Ошибка изменения пароля"],
+        "forgot-password-message",
+        "error"
+      );
       return;
     }
     alert("Пароль успешно изменён!");
@@ -171,28 +176,28 @@ async function AddConfirmEmailBtn() {
   confirmEmailBtn.addEventListener("click", async (e) => {
     e.preventDefault();
 
-    showMessages([], "confirm-email-errors");
-    showMessages([], "confirm-email-success");
+    showMessages([], "confirm-email-message");
 
     confirmEmailBtn.disabled = true;
     confirmEmailBtn.classList.add("loading");
-
     const res1 = await fetch(`${API_BASE}/auth/checkEmailConfirmanion`, {
       method: "GET",
       headers: {
         Authorization: `Bearer ${authToken}`,
       },
     });
-
     if (!res1.ok) {
-      showMessages(["Вы уже подтвердили свою почту"], "confirm-email-errors");
+      showMessages(
+        ["Вы уже подтвердили свою почту"],
+        "confirm-email-message",
+        "error"
+      );
       confirmEmailBtn.disabled = false;
       confirmEmailBtn.classList.remove("loading");
       return;
     }
 
     const res2 = await fetch(`${API_BASE}/auth/resendconfirmemaillink`, {
-      method: "GET",
       headers: {
         Authorization: `Bearer ${authToken}`,
       },
@@ -204,12 +209,17 @@ async function AddConfirmEmailBtn() {
     if (!res2.ok) {
       showMessages(
         ["Ошибка отправки подтверждающего письма"],
-        "confirm-email-errors"
+        "confirm-email-message",
+        "error"
       );
       return;
     }
 
-    showMessages(["Письмо успешно отправлено"], "confirm-email-success");
+    showMessages(
+      ["Письмо успешно отправлено"],
+      "confirm-email-message",
+      "success"
+    );
   });
 }
 

@@ -172,21 +172,19 @@ body {
 }
 
 /* Сообщения об ошибках */
-.error-message {
+.message {
   margin-top: 10px;
   font-size: 14px;
-  color: #e74c3c;
   text-align: left;
   min-height: 20px;
 }
 
-/* Сообщения об успехе */
-.success-message {
-  margin-top: 10px;
-  font-size: 14px;
+.message.error {
+  color: #e74c3c;
+}
+
+.message.success {
   color: #07c900;
-  text-align: left;
-  min-height: 20px;
 }
 
 /* Стили для спиннера */

@@ -70,7 +70,7 @@ public class AuthService(UserManager<UserEntity> _userManager, IJwtService _jwtS
     public async Task<string> ForgotPasswordAsync(string email)
     {
         UserEntity userEntity = await _userService.GetUserByEmailAsync(email);
-        if (userEntity.EmailConfirmed) throw new ArgumentException();
+        if (!userEntity.EmailConfirmed) throw new ArgumentException();
 
         string forgotCode = await _userManager.GeneratePasswordResetTokenAsync(userEntity);
 
@@ -80,7 +80,7 @@ public class AuthService(UserManager<UserEntity> _userManager, IJwtService _jwtS
     public async Task<(string, string)> ForgotPasswordAuthAsync(string userId)
     {
         UserEntity userEntity = await _userService.GetUserByIdAsync(userId);
-        if (userEntity.EmailConfirmed) throw new ArgumentException();
+        if (!userEntity.EmailConfirmed) throw new ArgumentException();
 
         string forgotCode = await _userManager.GeneratePasswordResetTokenAsync(userEntity);
 
