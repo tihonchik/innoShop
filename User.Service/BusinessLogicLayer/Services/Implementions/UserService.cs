@@ -67,10 +67,14 @@ public class UserService(UserManager<UserEntity> _userManager) : IUserService
         return result;
     }
 
-    public async Task<IdentityResult> UpdateUserAsync(UserEntity userEntity, string id)
+    public async Task<IdentityResult> UpdateUserAsync(UserEntity updatedUserEntity, string id)
     {
-        await GetUserByIdAsync(id);
-        IdentityResult result = await _userManager.UpdateAsync(userEntity);
+        UserEntity existingUserEntity = await GetUserByIdAsync(id);
+        existingUserEntity.UserName = updatedUserEntity.UserName;
+        existingUserEntity.UserLastName = updatedUserEntity.UserLastName;
+        existingUserEntity.DateOfBirth = updatedUserEntity.DateOfBirth;
+
+        IdentityResult result = await _userManager.UpdateAsync(existingUserEntity);
         return result;
     }
 }

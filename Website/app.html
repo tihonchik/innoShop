@@ -13,11 +13,80 @@
     </header>
     <main class="main-content">
       <div class="forms-grid">
-        <form class="form-panel col-span-3 nested-grid">
-          <div class="form-panel"></div>
-          <div class="form-panel"></div>
-          <div class="form-panel"></div>
+        <div class="form-panel col-span-3 nested-grid">
+          <div class="form-panel">
+            <div class="list-panel">
+              <h2>Список товаров</h2>
+              <ul id="items-list"></ul>
+            </div>
+            <!-- <button id="reload-btn" type="button">
+              <span class="button-text">Перезагрузить</span>
+              <span class="spinner"></span>
+            </button> -->
+          </div>
+          <div class="form-panel details-panel">
+            <h2>Детали</h2>
+            <form id="edit-item-form">
+              <label for="item-id">Id:</label>
+              <input type="text" id="item-id" readonly />
+              <label for="item-name">Имя:</label>
+              <input type="text" id="item-name" required />
+              <label for="item-description">Описание:</label>
+              <input type="text" id="item-description" required />
+              <label for="item-price">Цена:</label>
+              <input type="number" id="item-price" required value="0" />
+              <label for="item-opennes">Доступен:</label>
+              <input type="checkbox" id="item-opennes" />
+              <label for="item-date">Дата создания:</label>
+              <input type="date" id="item-date" required value="2007-01-01" />
+            </form>
+            <div id="login-message" class="message"></div>
+          </div>
+          <div class="form-panel actions-panel">
+            <h2>Действия</h2>
+            <button id="save-btn" type="button">
+              <span class="button-text">Сохранить</span>
+              <span class="spinner"></span>
+            </button>
+            <button id="delete-btn" type="button">
+              <span class="button-text">Удалить</span>
+              <span class="spinner"></span>
+            </button>
+            <button id="create-btn" type="button">
+              <span class="button-text">Создать</span>
+              <span class="spinner"></span>
+            </button>
+            <div id="actions-message" class="message"></div>
+          </div>
+        </div>
+
+        <form id="edit-info-form" class="form-panel">
+          <h2>Данные</h2>
+          <label for="user-email">Электронная почта:</label>
+          <input type="text" id="user-email" required />
+          <label for="first-name">Имя:</label>
+          <input
+            type="text"
+            id="first-name"
+            placeholder="Введите имя"
+            required
+          />
+          <label for="last-name">Фамилия:</label>
+          <input
+            type="text"
+            id="last-name"
+            placeholder="Введите фамилию"
+            required
+          />
+          <label for="date-of-birth">Дата рождения:</label>
+          <input type="date" id="date-of-birth" required />
+          <button type="submit">
+            <span class="button-text">Сохранить</span>
+            <span class="spinner"></span>
+          </button>
+          <div id="edit-info-form-message" class="message"></div>
         </form>
+
         <form id="forgot-password-form" class="form-panel">
           <h2>Забыли пароль?</h2>
           <button id="forgot-password-send-email-btn" type="button">
@@ -44,6 +113,35 @@
           </button>
           <div id="forgot-password-message" class="message"></div>
         </form>
+
+        <form class="form-panel">
+          <h2>Админ панель пользователй</h2>
+          <input type="text" id="user-id" placeholder="Введите id" required />
+          <button id="restore-user-btn" type="button">
+            <span class="button-text">Востановить пользователя</span>
+            <span class="spinner"></span>
+          </button>
+          <button id="softdelete-user-btn" type="button">
+            <span class="button-text">Временно удалить пользователя</span>
+            <span class="spinner"></span>
+          </button>
+          <input
+            type="text"
+            id="user-role"
+            placeholder="Введите роль"
+            required
+          />
+          <button id="add-to-role-user-btn" type="button">
+            <span class="button-text">Добавить роль пользователю</span>
+            <span class="spinner"></span>
+          </button>
+          <button id="remove-from-role-user-btn" type="button">
+            <span class="button-text">Удалить роль пользователю</span>
+            <span class="spinner"></span>
+          </button>
+          <div id="admin-user-message" class="message"></div>
+        </form>
+
         <form class="form-panel">
           <h2>Желаете подтвердить почту?</h2>
           <button id="send-confirm-email-btn" type="button">

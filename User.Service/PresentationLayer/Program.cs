@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Identity;
 using DataAccessLayer;
 using BusinessLogicLayer;
 using BusinessLogicLayer.Options;
+using DataAccessLayer.AppDbContext;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -58,6 +60,9 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 using IServiceScope scope = app.Services.CreateScope();
+
+var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+context.Database.Migrate();
 
 RoleManager<IdentityRole> roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 

@@ -18,7 +18,7 @@ public class ProductEntity
 
     public string UserId { get; set; } = null!;
 
-    public DateTime DateCreated { get; set; } = DateTime.Now;
+    public DateOnly DateCreated { get; set; } = DateOnly.FromDateTime(DateTime.Now);
 
     public bool SoftDelete { get; set; }
 

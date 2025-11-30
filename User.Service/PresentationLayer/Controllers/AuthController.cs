@@ -49,7 +49,7 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
     }
 
     [HttpGet("resendConfirmEmailLink")]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> ResendConfirmEmailLinkAuthAsync(string? userId)
     {
         userId = userId is null ? GetUserId() : userId;
@@ -76,7 +76,7 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
     }
 
     [HttpGet("forgotPasswordAuth")]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> ForgotPasswordAuthAsync()
     {
         string userId = GetUserId();
@@ -96,8 +96,8 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
         return Ok();
     }
 
-    [Authorize(Roles = Roles.User)]
     [HttpPatch("resetPasswordAuth")]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> ResetPasswordAuthAsync([FromBody] ResetPasswordAuthDto resetPasswordAuthDto)
     {
         string userId = GetUserId();
@@ -108,14 +108,14 @@ public class AuthController(IMapper _mapper, IEmailSenderService _emailSender, I
     }
 
     [HttpGet("check")]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> Check()
     {
         return Ok();
     }
 
     [HttpGet("checkEmailConfirmanion")]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> CheckEmailConfirmation()
     {
         string userId = GetUserId();

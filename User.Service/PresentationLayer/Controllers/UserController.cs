@@ -15,7 +15,7 @@ namespace PresentationLayer.Controllers;
 public class UserController(IMapper _mapper, IUserService _userService, Greeter.GreeterClient _client) : ControllerBase
 {
     [HttpGet]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult<UserCreatedWithIdDto>> GetUsersAsync()
     {
         IEnumerable<UserEntity> users = await _userService.GetAllUsersAsync();
@@ -25,7 +25,7 @@ public class UserController(IMapper _mapper, IUserService _userService, Greeter.
     }
 
     [HttpGet("{id}")]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult<UserCreatedWithIdDto>> GetUserByIdAsync([FromRoute] string id)
     {
         UserEntity userEntity = await _userService.GetUserByIdAsync(id);
@@ -35,7 +35,7 @@ public class UserController(IMapper _mapper, IUserService _userService, Greeter.
     }
 
     [HttpPost]
-    [Authorize]
+    [Authorize(Roles = $"{Roles.Admin}")]
     public async Task<ActionResult<UserCreatedWithIdDto>> AddUserAsync([FromBody] UserCreatingDto userCreatingDto)
     {
         UserEntity userEntity = _mapper.Map<UserEntity>(userCreatingDto);
@@ -47,7 +47,7 @@ public class UserController(IMapper _mapper, IUserService _userService, Greeter.
     }
 
     [HttpPut("{id}")]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> UpdateUserAsync([FromBody] UserCreatedWithoutIdDto userUpdated, [FromRoute] string id)
     {
         UserEntity userEntity = _mapper.Map<UserEntity>(userUpdated);
@@ -58,7 +58,7 @@ public class UserController(IMapper _mapper, IUserService _userService, Greeter.
     }
 
     [HttpDelete("{id}")]
-    [Authorize]
+    [Authorize(Roles = $"{Roles.Admin}")]
     public async Task<ActionResult> DeleteUserAsync([FromRoute] string id)
     {
         IdentityResult result = await _userService.DeleteUserAsync(id);
@@ -68,7 +68,7 @@ public class UserController(IMapper _mapper, IUserService _userService, Greeter.
     }
 
     [HttpPatch("softDelete/{id}")]
-    [Authorize]
+    [Authorize(Roles = $"{Roles.Admin}")]
     public async Task<ActionResult> SoftDeleteUserAsync([FromRoute] string id)
     {
         IdentityResult result = await _userService.SoftDeleteUserAsync(id);
@@ -85,7 +85,7 @@ public class UserController(IMapper _mapper, IUserService _userService, Greeter.
     }
 
     [HttpPatch("restore/{id}")]
-    [Authorize]
+    [Authorize(Roles = $"{Roles.Admin}")]
     public async Task<ActionResult> RestoreUserAsync([FromRoute] string id)
     {
         IdentityResult result = await _userService.RestoreUserAsync(id);

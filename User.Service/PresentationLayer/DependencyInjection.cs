@@ -6,7 +6,6 @@ using DataAccessLayer.AppDbContext;
 using DataAccessLayer.Entities;
 using Greet;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using PresentationLayer.MappingProfiles;
@@ -45,10 +44,7 @@ public static class DependencyInjection
                 ValidateIssuerSigningKey = true
             };
         });
-        services.AddAuthorization(options =>
-        {
-            options.DefaultPolicy = new AuthorizationPolicyBuilder().RequireRole(Roles.Admin).Build();
-        });
+        services.AddAuthorization();
 
         services.AddIdentityCore<UserEntity>().AddRoles<IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>().AddUserManager<UserManager<UserEntity>>().AddDefaultTokenProviders();
 
@@ -59,7 +55,7 @@ public static class DependencyInjection
     public static WebApplication AddPresentationLayer(this WebApplication app)
     {
 
-        app.UseMiddleware<ExeptionHandllingMiddleWare>();
+        // app.UseMiddleware<ExeptionHandllingMiddleWare>();
 
         app.UseAuthentication();
         app.UseAuthorization();

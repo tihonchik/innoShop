@@ -14,7 +14,7 @@ namespace Product.Service.PresentationLayer.Controllers;
 public class ProductController(IProductService _productService, IMapper _mapper) : ControllerBase
 {
     [HttpGet]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> GetAllProducts()
     {
         string userId = GetUserId();
@@ -24,7 +24,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpGet("{id}")]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> GetProductById([FromRoute] string id)
     {
         string userId = GetUserId();
@@ -34,7 +34,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpPost]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> AddProduct([FromBody] ProductCreatingDto productCreatingDto)
     {
         ProductEntity productEntity = _mapper.Map<ProductEntity>(productCreatingDto);
@@ -46,7 +46,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpDelete("{id}")]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> DeleteProductAsync(string id)
     {
         string userId = GetUserId();
@@ -55,7 +55,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpPut]
-    [Authorize(Roles = Roles.User)]
+    [Authorize(Roles = $"{Roles.User}, {Roles.Admin}")]
     public async Task<ActionResult> UpdateProductAsync([FromBody] ProductCreatedDto productCreatedDto)
     {
         string userId = GetUserId();
@@ -64,8 +64,8 @@ public class ProductController(IProductService _productService, IMapper _mapper)
         return Ok();
     }
 
-    [HttpDelete("softDelete/{userId}")]
-    [Authorize]
+    [HttpPatch("softDelete/{userId}")]
+    [Authorize(Roles = $"{Roles.Admin}")]
     public async Task<ActionResult> SoftDeleteAllProductsAsync(string userId)
     {
         await _productService.SoftDeleteAllProductsAsync(userId);
@@ -73,7 +73,7 @@ public class ProductController(IProductService _productService, IMapper _mapper)
     }
 
     [HttpPatch("restore/{userId}")]
-    [Authorize]
+    [Authorize(Roles = $"{Roles.Admin}")]
     public async Task<ActionResult> RestoreAllProductsAsync(string userId)
     {
         await _productService.RestoreAllProductsAsync(userId);

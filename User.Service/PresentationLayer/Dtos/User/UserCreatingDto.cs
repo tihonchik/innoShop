@@ -15,6 +15,6 @@ public class UserCreatingDto()
     public string Email { get; set; } = null!;
 
     [Required]
-    public DateTime DateOfBirthday { get; set; }
+    public DateOnly DateOfBirth { get; set; }
 
 }

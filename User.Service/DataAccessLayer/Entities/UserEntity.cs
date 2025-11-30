@@ -6,7 +6,7 @@ public class UserEntity : IdentityUser
 {
     public string? UserLastName { get; set; }
 
-    public DateTime? DateOfBirth { get; set; }
+    public DateOnly? DateOfBirth { get; set; }
 
     public bool SoftDelete { get; set; } = false;
 

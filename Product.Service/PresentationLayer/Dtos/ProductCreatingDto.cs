@@ -10,5 +10,5 @@ public class ProductCreatingDto
 
     public bool Openness { get; set; }
 
-    public DateTime DateCreated { get; set; } = DateTime.Now;
+    public DateOnly DateCreated { get; set; } = DateOnly.FromDateTime(DateTime.Now);
 }

@@ -44,6 +44,18 @@ services:
       - db
       - UserService
 
+  Website:
+    image: website
+    build:
+      context: ../Website/
+      dockerfile: ../Website/Dockerfile
+    ports:
+      - 8084:80
+    depends_on:
+      - db
+      - ProductService
+      - UserService
+
   db:
     image: mcr.microsoft.com/mssql/server
     environment:

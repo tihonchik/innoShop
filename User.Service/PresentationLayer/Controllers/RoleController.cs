@@ -1,4 +1,5 @@
-using BusinessLogicLayer.Services.Implementions;
+using BusinessLogicLayer.Options;
+using BusinessLogicLayer.Services.Abstractions;
 using DataAccessLayer.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -9,8 +10,8 @@ namespace PresentationLayer.Controllers;
 
 [Controller]
 [Route("api/[controller]")]
-[Authorize]
-public class RoleController(UserService _userService, RoleService _roleService) : ControllerBase
+[Authorize(Roles = $"{Roles.Admin}")]
+public class RoleController(IUserService _userService, IRoleService _roleService) : ControllerBase
 {
     [HttpPost("addToRole")]
     public async Task<ActionResult> AddToRoleAsync([FromBody] RoleMove roleMove)

@@ -54,6 +54,7 @@ public class ProductService(IProductRepository _repository) : IProductService
     public async Task UpdateProductAsync(ProductEntity updatedproductEntity, string userId)
     {
         ProductEntity existingProductEntityawait = await GetProductByIdAsync(updatedproductEntity.Id, userId);
+        updatedproductEntity.UserId = existingProductEntityawait.UserId;
         await _repository.UpdateProductAsync(updatedproductEntity, existingProductEntityawait);
     }
 }

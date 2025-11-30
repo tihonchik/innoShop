@@ -196,4 +196,4 @@ document.addEventListener("DOMContentLoaded", async () => {
     await AddForgotPasswordSendEmailBtn();
     await AddEventForgotPasswordForm();
 });
-//# sourceMappingURL=auth.js.map
+//# sourceMappingURL=index.js.map
